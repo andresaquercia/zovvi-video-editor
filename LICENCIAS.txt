@@ -1,0 +1,12 @@
+LICENCIAS DE LAS TIPOGRAFÍAS INCLUIDAS
+(Tipografías de Google Fonts empaquetadas con Fontsource; la licencia de cada paquete figura en su package.json)
+
+OFL-1.1:
+  anton, archivo-black, baloo-2, bangers, barlow-condensed, bebas-neue, caveat, dancing-script, dm-sans, dm-serif-display, fraunces, fredoka, great-vibes, instrument-sans, inter, inter-tight, jost, kaushan-script, league-spartan, lexend, lobster-two, manrope, montserrat, oswald, outfit, pacifico, playfair-display, poppins, rubik, shadows-into-light, sora, source-serif-4, space-grotesk
+
+Apache-2.0:
+  satisfy, yellowtail
+
+OTROS COMPONENTES
+- Transformers.js y ONNX Runtime Web (vendor/): Apache-2.0 y MIT respectivamente. Los modelos (Whisper, opus-mt) tienen sus propias licencias en Hugging Face.
+- Mediabunny y su codificador AAC (incluidos en index.html): MPL-2.0. Conservar los avisos de licencia que ya figuran dentro del archivo.
