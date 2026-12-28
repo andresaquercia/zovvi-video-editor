@@ -1,9 +1,63 @@
-/* ZOVVI · service worker (v1.19) */
-const V='zovvi-v1.19';
-const CORE=["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "fonts/fonts.css", "fonts/anton-latin-400-normal.woff2", "fonts/archivo-black-latin-400-normal.woff2", "fonts/baloo-2-latin-600-normal.woff2", "fonts/baloo-2-latin-700-normal.woff2", "fonts/baloo-2-latin-800-normal.woff2", "fonts/bangers-latin-400-normal.woff2", "fonts/barlow-condensed-latin-600-normal.woff2", "fonts/barlow-condensed-latin-700-normal.woff2", "fonts/bebas-neue-latin-400-normal.woff2", "fonts/caveat-latin-600-normal.woff2", "fonts/caveat-latin-700-normal.woff2", "fonts/dancing-script-latin-600-normal.woff2", "fonts/dancing-script-latin-700-normal.woff2", "fonts/dm-sans-latin-400-normal.woff2", "fonts/dm-sans-latin-500-normal.woff2", "fonts/dm-sans-latin-600-normal.woff2", "fonts/dm-sans-latin-700-normal.woff2", "fonts/dm-sans-latin-800-normal.woff2", "fonts/dm-serif-display-latin-400-normal.woff2", "fonts/fraunces-latin-600-normal.woff2", "fonts/fraunces-latin-800-normal.woff2", "fonts/fredoka-latin-500-normal.woff2", "fonts/fredoka-latin-600-normal.woff2", "fonts/fredoka-latin-700-normal.woff2", "fonts/great-vibes-latin-400-normal.woff2", "fonts/instrument-sans-latin-500-normal.woff2", "fonts/instrument-sans-latin-600-normal.woff2", "fonts/instrument-sans-latin-700-normal.woff2", "fonts/inter-latin-400-normal.woff2", "fonts/inter-latin-600-normal.woff2", "fonts/inter-latin-700-normal.woff2", "fonts/inter-latin-800-normal.woff2", "fonts/inter-latin-900-normal.woff2", "fonts/inter-tight-latin-500-normal.woff2", "fonts/inter-tight-latin-600-normal.woff2", "fonts/inter-tight-latin-700-normal.woff2", "fonts/inter-tight-latin-800-normal.woff2", "fonts/jost-latin-400-normal.woff2", "fonts/jost-latin-500-normal.woff2", "fonts/jost-latin-600-normal.woff2", "fonts/jost-latin-700-normal.woff2", "fonts/jost-latin-800-normal.woff2", "fonts/kaushan-script-latin-400-normal.woff2", "fonts/league-spartan-latin-500-normal.woff2", "fonts/league-spartan-latin-700-normal.woff2", "fonts/league-spartan-latin-800-normal.woff2", "fonts/lexend-latin-500-normal.woff2", "fonts/lexend-latin-700-normal.woff2", "fonts/lexend-latin-800-normal.woff2", "fonts/lobster-two-latin-700-normal.woff2", "fonts/manrope-latin-500-normal.woff2", "fonts/manrope-latin-600-normal.woff2", "fonts/manrope-latin-700-normal.woff2", "fonts/manrope-latin-800-normal.woff2", "fonts/montserrat-latin-400-normal.woff2", "fonts/montserrat-latin-600-normal.woff2", "fonts/montserrat-latin-700-normal.woff2", "fonts/montserrat-latin-800-normal.woff2", "fonts/montserrat-latin-900-normal.woff2", "fonts/oswald-latin-500-normal.woff2", "fonts/oswald-latin-700-normal.woff2", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2", "fonts/outfit-latin-700-normal.woff2", "fonts/outfit-latin-800-normal.woff2", "fonts/pacifico-latin-400-normal.woff2", "fonts/playfair-display-latin-600-normal.woff2", "fonts/playfair-display-latin-700-normal.woff2", "fonts/playfair-display-latin-800-normal.woff2", "fonts/poppins-devanagari-500-normal.woff2", "fonts/poppins-devanagari-600-normal.woff2", "fonts/poppins-devanagari-700-normal.woff2", "fonts/poppins-devanagari-800-normal.woff2", "fonts/poppins-latin-500-normal.woff2", "fonts/poppins-latin-600-normal.woff2", "fonts/poppins-latin-700-normal.woff2", "fonts/poppins-latin-800-normal.woff2", "fonts/rubik-latin-500-normal.woff2", "fonts/rubik-latin-700-normal.woff2", "fonts/rubik-latin-800-normal.woff2", "fonts/satisfy-latin-400-normal.woff2", "fonts/shadows-into-light-latin-400-normal.woff2", "fonts/sora-latin-500-normal.woff2", "fonts/sora-latin-700-normal.woff2", "fonts/sora-latin-800-normal.woff2", "fonts/source-serif-4-latin-500-normal.woff2", "fonts/source-serif-4-latin-600-normal.woff2", "fonts/source-serif-4-latin-700-normal.woff2", "fonts/source-serif-4-latin-800-normal.woff2", "fonts/space-grotesk-latin-500-normal.woff2", "fonts/space-grotesk-latin-700-normal.woff2", "fonts/yellowtail-latin-400-normal.woff2"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('zovvi-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
- const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
- e.respondWith(caches.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok&&res.type==='basic'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>r.mode==='navigate'?caches.match('index.html'):Response.error())));
+/* ZOVVI v1.19.1 — Service Worker
+   Cachea la app y los recursos de Transformers/Hugging Face que se descarguen
+   mientras hay conexión. Los modelos grandes siguen sujetos al espacio disponible.
+*/
+const CACHE_NAME = 'zovvi-v1191-runtime-v1';
+const APP_SHELL = ['./', './index.html'];
+const ALLOWED_EXTERNAL = [
+  'cdn.jsdelivr.net',
+  'huggingface.co',
+  'cdn-lfs.huggingface.co',
+  'cas-bridge.xethub.hf.co',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(APP_SHELL.map(async path => {
+      try { const response = await fetch(path, {cache: 'reload'}); if (response.ok) await cache.put(path, response); }
+      catch (_) { /* La instalación no debe fallar por una URL opcional. */ }
+    }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k.startsWith('zovvi-') && k !== CACHE_NAME).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  const sameOrigin = url.origin === self.location.origin;
+  const externalAllowed = ALLOWED_EXTERNAL.includes(url.hostname);
+  if (!sameOrigin && !externalAllowed) return;
+
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request, {ignoreVary: true});
+    if (cached) return cached;
+    try {
+      const response = await fetch(request);
+      // Cachea respuestas correctas y respuestas opacas; no cachea errores HTTP.
+      if (response && (response.ok || response.type === 'opaque')) {
+        event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
+      }
+      return response;
+    } catch (error) {
+      // Fallback de navegación a la app guardada.
+      if (request.mode === 'navigate') {
+        const fallback = await cache.match('./index.html') || await cache.match('./');
+        if (fallback) return fallback;
+      }
+      throw error;
+    }
+  })());
 });
