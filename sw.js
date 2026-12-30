@@ -1,9 +1,9 @@
-/* ZOVVI v1.19.1 — Service Worker
+/* ZOVVI v1.19.2 — Service Worker (agrega manifiesto e íconos; el nombre de la caché NO cambia, para conservar los modelos ya descargados)
    Cachea la app y los recursos de Transformers/Hugging Face que se descarguen
    mientras hay conexión. Los modelos grandes siguen sujetos al espacio disponible.
 */
 const CACHE_NAME = 'zovvi-v1191-runtime-v1';
-const APP_SHELL = ['./', './index.html'];
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
 const ALLOWED_EXTERNAL = [
   'cdn.jsdelivr.net',
   'huggingface.co',
