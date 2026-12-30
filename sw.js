@@ -1,4 +1,4 @@
-/* ZOVVI v1.19.2 — Service Worker (agrega manifiesto e íconos; el nombre de la caché NO cambia, para conservar los modelos ya descargados)
+/* ZOVVI v1.19.3 — Service Worker (pantalla de carga; manifiesto e íconos; el nombre de la caché NO cambia, para conservar los modelos ya descargados)
    Cachea la app y los recursos de Transformers/Hugging Face que se descarguen
    mientras hay conexión. Los modelos grandes siguen sujetos al espacio disponible.
 */
