@@ -5,7 +5,7 @@
  <meta name="theme-color" content="#0d0f14"><meta name="description" content="ZOVVI · Viral Video Editor · Make It Viral. BY ANDRES Q.">
  <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>ZOVVI — Viral Video Editor · By Andres Q. · v1.20</title>
+<title>ZOVVI — Viral Video Editor · By Andres Q. · v1.21</title>
  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Jost:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&family=Instrument+Sans:wght@500;600;700&family=Caveat:wght@600;700&family=DM+Serif+Display&family=Outfit:wght@500;600;700;800&family=League+Spartan:wght@500;700;800&family=Manrope:wght@500;600;700;800&family=Fraunces:wght@600;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@600;700;800&family=Source+Serif+4:wght@500;600;700;800&display=swap">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,9 +188,9 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
 
 <div class="app">
 <header class="topbar">
- <div class="brandWrap"><div class="logo" aria-label="ZOVVI">ZO<span>VV</span>I<i></i></div><div class="brandText"><b>Viral Video Editor</b><small>Make It Viral. <span id="brandVersion">BY ANDRES Q. · v1.20</span></small></div></div>
+ <div class="brandWrap"><div class="logo" aria-label="ZOVVI">ZO<span>VV</span>I<i></i></div><div class="brandText"><b>Viral Video Editor</b><small>Make It Viral. <span id="brandVersion">BY ANDRES Q. · v1.21</span></small></div></div>
  <div class="projectWrap"><input id="projectName" aria-label="Nombre del proyecto" value="Mi proyecto viral" maxlength="80"><span class="saved" id="saveIndicator">Proyecto local</span></div>
- <div class="topActions"><button class="ghostBtn toolHelp" id="undoBtn" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ghostBtn toolHelp" id="redoBtn" title="Rehacer (Ctrl+Y o Ctrl+Mayús+Z)" aria-label="Rehacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="quietBtn desktopOnly" id="saveBtn">↧ Guardar proyecto</button><label class="quietBtn desktopOnly fileLabel" title="Abrir proyecto">↥ Abrir<input id="projectFile" type="file" accept=".json,application/json"></label><button class="primaryBtn" id="exportJump">Exportar <span>↗</span></button></div>
+ <div class="topActions"><button class="ghostBtn toolHelp" id="undoBtn" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ghostBtn toolHelp" id="redoBtn" title="Rehacer (Ctrl+Y o Ctrl+Mayús+Z)" aria-label="Rehacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="quietBtn" id="newProjectBtn" type="button" title="Empezar un proyecto nuevo" aria-label="Nuevo proyecto"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/></svg><span class="lbl">Nuevo</span></button><button class="quietBtn desktopOnly" id="saveBtn">↧ Guardar proyecto</button><label class="quietBtn desktopOnly fileLabel" title="Abrir proyecto">↥ Abrir<input id="projectFile" type="file" accept=".json,application/json"></label><button class="primaryBtn" id="exportJump">Exportar <span>↗</span></button></div>
 </header>
 <div class="editorShell">
  <nav class="railNav" id="railNav" aria-label="Herramientas principales">
@@ -248,12 +248,13 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
     <div class="field"><label>Resolución</label><select id="resolution"><option value="720">720 px · rápida</option><option value="1080" selected>1080 px · Full HD</option><option value="2160">2160 px · 4K (exigente)</option></select></div>
     <div class="field"><label>FPS</label><select id="fps"><option value="24">24</option><option value="25">25</option><option value="30" selected>30</option><option value="50">50</option><option value="60">60</option></select></div>
     <div class="field"><label>Calidad del preview (no cambia la exportación)</label><select id="previewQuality"><option value="1">Alta</option><option value=".75">Media</option><option value=".5">Rápida</option></select></div>
+    <div class="field"><label>Copia liviana para editar</label><select id="proxyMode"><option value="auto">Automática en videos pesados</option><option value="off">Desactivada</option></select></div><p class="muted tiny">El preview usa una versión chica del video para no trabarse. La exportación usa siempre el original.</p><button class="quietBtn fill" id="proxyClear" type="button">Borrar copias livianas guardadas</button>
     <div class="featureBox" id="offBox"><b>📴 Uso sin conexión</b><p class="muted tiny">ZOVVI guarda lo necesario en este dispositivo. Los modelos de voz y de traducción se descargan una sola vez y quedan guardados.</p>
      <ul id="offList" class="offList"></ul>
      <button class="quietBtn fill" id="offWhisper" type="button">⬇ Descargar modelo de voz (el elegido en Subtítulos)</button>
      <button class="quietBtn fill" id="offTrans" type="button">⬇ Descargar traducción (español, inglés, portugués y francés)</button>
      <div class="progressTrack"><div id="offBar" style="height:100%;width:0;background:var(--mint)"></div></div><p class="muted tiny" id="offMsg"></p><p class="muted tiny" id="offStorage"></p></div>
-    <label class="check"><input type="checkbox" id="safeGuides"> Mostrar zona segura</label><label class="check"><input type="checkbox" id="snapToggle" checked> Ajuste magnético en timeline</label><div class="separator"></div><button class="quietBtn fill" id="restoreDraftBtn">Recuperar último autoguardado</button><button id="zovviQAToggle" type="button">⚙ Abrir monitor de pruebas (QA)</button><button class="quietBtn fill" id="resetProjectBtn">Reiniciar proyecto</button>
+    <label class="check"><input type="checkbox" id="safeGuides"> Mostrar zona segura</label><label class="check"><input type="checkbox" id="snapToggle" checked> Ajuste magnético en timeline</label><div class="separator"></div><button class="quietBtn fill" id="restoreDraftBtn">Recuperar último autoguardado</button><button id="zovviQAToggle" type="button">⚙ Abrir monitor de pruebas (QA)</button><button class="quietBtn fill" id="saveProjectBtn2" type="button">↧ Guardar proyecto</button><button class="quietBtn fill" id="openProjectBtn" type="button">↥ Abrir proyecto guardado</button><button class="quietBtn fill" id="resetProjectBtn" type="button">＋ Nuevo proyecto</button>
    </section>
   </div>
  </aside>
@@ -284,7 +285,7 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
 'use strict';
 // ZOVVI · Viral Video Editor · Make It Viral. · BY ANDRES Q.
 // Local-first editor. Media stays on the device and persists in IndexedDB when the browser permits it.
-const PRODUCT=Object.freeze({name:'ZOVVI',version:'1.20',slogan:'Make It Viral.',storage:'zovvi-last-project',db:'zovvi-persistent-v1'});
+const PRODUCT=Object.freeze({name:'ZOVVI',version:'1.21',slogan:'Make It Viral.',storage:'zovvi-last-project',db:'zovvi-persistent-v1'});
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const deep=o=>JSON.parse(JSON.stringify(o));
@@ -333,7 +334,7 @@ async function databasePut(store,value){const db=await zovviDatabase();return ne
 async function databaseGet(store,id){const db=await zovviDatabase();return new Promise((ok,bad)=>{const tx=db.transaction(store,'readonly'),rq=tx.objectStore(store).get(id);rq.onsuccess=()=>ok(rq.result||null);rq.onerror=()=>bad(rq.error)})}
 async function persistMedia(a){if(!a?.file)return;try{const q=await navigator.storage?.estimate?.();if(q?.quota&&q.usage+a.size>q.quota*.95)throw Error('Cuota de almacenamiento insuficiente');await databasePut('media',{id:a.id,name:a.name,kind:a.kind,size:a.size,file:a.file});}catch(e){console.warn('Media no persistido:',a.name,e);toast('Archivo importado, pero puede ser necesario volver a vincularlo al reabrir: '+a.name,true)}}
 function clearMediaRuntime(){tails.clear();lastStableVideoFrame=null;for(const el of mediaEls.values()){try{el.pause();el.removeAttribute('src');el.load()}catch(_){}}mediaEls.clear();for(const a of state.assets.values())try{URL.revokeObjectURL(a.url)}catch(_){ }state.assets.clear();state.frameCache.clear();waveBuffers.clear();wavePending.clear()}
-async function hydrateMedia(metadata){let found=0;for(const item of metadata||[]){try{const r=await databaseGet('media',item.id);if(!r?.file)continue;await installAsset(r.file,r.kind,r.id,true);found++}catch(e){console.warn('No se pudo recuperar',item.name,e)}}return found}
+async function hydrateMedia(metadata){let found=0;for(const item of metadata||[]){try{const r=await databaseGet('media',item.id);if(!r?.file||(item.size&&r.size!==item.size)||(item.name&&r.name!==item.name))continue;await installAsset(r.file,r.kind,r.id,true);found++}catch(e){console.warn('No se pudo recuperar',item.name,e)}}return found}
 function sanitizeStyle(st){const out={};if(!st||typeof st!=='object')return out;for(const key of ['font','font2','color2','cardColor','uppercase2','align','highlight','motion','motionOut','fontMode','lineMode','color','active','box'])if(typeof st[key]==='string')out[key]=st[key].replace(/[^a-zA-Z0-9#_ .-]/g,'').slice(0,75);for(const key of ['size','size2','weight','weight2','outline','x','y','bgOpacity','cardOpacity','cardRadius','cardPad'])if(Number.isFinite(+st[key]))out[key]=clamp(+st[key],0,1000);if(typeof st.stack==='string'&&/^#[0-9a-f]{6}(,#[0-9a-f]{6}){0,3}$/i.test(st.stack))out.stack=st.stack;if(Number.isFinite(+st.lineGap)&&st.lineGap!==''&&st.lineGap!==null)out.lineGap=clamp(+st.lineGap,-60,60);for(const key of ['shadow','uppercase'])if(typeof st[key]==='boolean')out[key]=st[key];return out}
 function validateProject(p){if(!p||typeof p!=='object'||!Array.isArray(p.clips)||!Array.isArray(p.cues)||!Array.isArray(p.titles))throw Error('Estructura inválida');if(p.clips.length>2000||p.cues.length>20000||p.titles.length>4000)throw Error('El proyecto excede los límites de seguridad');for(const clip of p.clips){if(!clip||typeof clip.id!=='string'||typeof clip.assetId!=='string'||!['V1','V2','A1','A2'].includes(clip.track)||!Number.isFinite(Number(clip.start))||!Number.isFinite(Number(clip.in))||!Number.isFinite(Number(clip.out)))throw Error('Clip incorrecto')}for(const c of p.cues){if(!c||typeof c.text!=='string'||c.text.length>12000||!Number.isFinite(+c.start)||!Number.isFinite(+c.end))throw Error('Subtítulo incorrecto')}for(const t of p.titles){if(!t||typeof t.text!=='string'||t.text.length>12000)throw Error('Título incorrecto')}}
 function markSaved(){state.dirty=false}
@@ -435,7 +436,7 @@ function play(on=!state.playing){if(on&&(state.exporting||state.playing))return;
 function tick(now){if(!state.playing)return;const dt=Math.min(.12,Math.max(0,(now-lastStamp)/1000));lastStamp=now;const clock=audioEngine.active&&audioEngine.ctx.state==='running'
   ? Math.max(state.t,audioEngine.ctx.currentTime-audioEngine.origin):state.t+dt;
  state.t=Math.min(state.duration,clock);syncPlayers(true);draw();drawPlayhead();if(state.t>=state.duration-.0001)play(false);else tickHandle=requestAnimationFrame(tick)}
-function installAsset(file,kind,preferredId=null,skipStore=false){return new Promise(async(resolve,reject)=>{let existing=[...state.assets.values()].find(a=>a.name===file.name&&a.size===file.size&&a.kind===kind);if(existing)return resolve(existing);const a={id:preferredId||uid('m'),name:file.name,kind,type:file.type||'',file,size:file.size,url:URL.createObjectURL(file),duration:0,width:0,height:0};try{if(kind==='image'){const im=new Image();im.src=a.url;await im.decode();a.duration=5;a.width=im.naturalWidth;a.height=im.naturalHeight;a.image=im}else{const el=document.createElement(kind==='audio'?'audio':'video');el.preload='metadata';el.src=a.url;await new Promise((ok,bad)=>{const timer=setTimeout(()=>bad(Error('No se pudo leer la duración.')),14000);el.onloadedmetadata=()=>{clearTimeout(timer);ok()};el.onerror=()=>{clearTimeout(timer);bad(Error('Formato de medio no compatible'))}});a.duration=Number.isFinite(el.duration)?el.duration:0;a.width=el.videoWidth||0;a.height=el.videoHeight||0;el.removeAttribute('src');el.load()};if(a.duration<=0)throw Error('Duración no válida');state.assets.set(a.id,a);resolve(a);if(!skipStore)persistMedia(a).catch(console.warn);if(a.size<70*1024*1024&&a.duration<180)decodeWave(a).catch(()=>{});else a.waveError='large-media'}catch(e){URL.revokeObjectURL(a.url);reject(e)}})}
+function installAsset(file,kind,preferredId=null,skipStore=false){return new Promise(async(resolve,reject)=>{let existing=[...state.assets.values()].find(a=>a.name===file.name&&a.size===file.size&&a.kind===kind);if(existing)return resolve(existing);const a={id:preferredId||'m'+(crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2)),name:file.name,kind,type:file.type||'',file,size:file.size,url:URL.createObjectURL(file),duration:0,width:0,height:0};try{if(kind==='image'){const im=new Image();im.src=a.url;await im.decode();a.duration=5;a.width=im.naturalWidth;a.height=im.naturalHeight;a.image=im}else{const el=document.createElement(kind==='audio'?'audio':'video');el.preload='metadata';el.src=a.url;await new Promise((ok,bad)=>{const timer=setTimeout(()=>bad(Error('No se pudo leer la duración.')),14000);el.onloadedmetadata=()=>{clearTimeout(timer);ok()};el.onerror=()=>{clearTimeout(timer);bad(Error('Formato de medio no compatible'))}});a.duration=Number.isFinite(el.duration)?el.duration:0;a.width=el.videoWidth||0;a.height=el.videoHeight||0;el.removeAttribute('src');el.load()};if(a.duration<=0)throw Error('Duración no válida');state.assets.set(a.id,a);resolve(a);if(!skipStore)persistMedia(a).catch(console.warn);if(a.size<70*1024*1024&&a.duration<180)decodeWave(a).catch(()=>{});else a.waveError='large-media'}catch(e){URL.revokeObjectURL(a.url);reject(e)}})}
 async function decodeWave(a){
  if(a&&((a.file?.size||0)>95*1024*1024||a.duration>240)){a.waveError='large-media';return null;}
  if(!a?.file||a.kind==='image'||waveBuffers.has(a.id))return waveBuffers.get(a?.id)||null;
@@ -447,7 +448,18 @@ async function decodeWave(a){
 }
 function makeClip(a,track,start=0){return {id:uid('cl'),assetId:a.id,name:a.name,track,start,in:0,out:a.duration,volume:100,scale:100,x:0,y:0,transition:'none',effect:'none',transDuration:.4,muted:false,linked:null,fadeIn:0,fadeOut:0}}
 async function addMedia(files,kind){for(const f of [...files||[]]){try{const hinted=(state.projectAssetMeta||[]).find(x=>x.name===f.name&&x.size===f.size&&x.kind===kind);const a=await installAsset(f,kind,hinted?.id||null);const missing=state.clips.filter(c=>c.name===a.name&&!state.assets.get(c.assetId));if(missing.length){for(const c of missing){c.assetId=a.id}scheduleAutoSave();toast('Reenlazado: '+a.name);continue}snapshot('importación de medio');let c;if(kind==='video'){const end=Math.max(0,...state.clips.filter(c=>c.track==='V1').map(totalClipEnd));c=makeClip(a,'V1',end);const aud=makeClip(a,'A1',end);c.linked=aud.id;aud.linked=c.id;state.clips.push(c,aud)}else if(kind==='image'){c=makeClip(a,'V2',state.t);c.out=Math.min(5,state.duration-state.t)||5;state.clips.push(c)}else{const end=Math.max(0,...state.clips.filter(c=>c.track==='A2').map(totalClipEnd));c=makeClip(a,'A2',end);state.clips.push(c)}state.selection={kind:'clip',id:c.id};toast('Importado: '+f.name)}catch(e){toast(f.name+': '+e.message,true)}}state.projectAssetMeta=[...state.assets.values()].map(a=>({id:a.id,name:a.name,kind:a.kind,type:a.type,size:a.size,duration:a.duration}));recalc();refresh();scheduleAutoSave()}
-function clipElement(c){if(!c)return null;const a=assetOf(c);if(!a)return null;if(a.kind==='image')return a.image;if(mediaEls.has(c.id))return mediaEls.get(c.id);const v=document.createElement(a.kind==='audio'?'audio':'video');v.preload='auto';v.playsInline=true;v.src=a.url;v.style.display='none';v.muted=c.track[0]==='V';v.volume=clamp((c.volume||0)/100,0,1);mediaEls.set(c.id,v);if(a.kind==='video'){v.addEventListener('loadedmetadata',()=>{if(!state.exporting&&mediaEls.get(c.id)===v){syncPlayers(state.playing);if(!state.playing)draw()}});for(const event of ['seeked','loadeddata','canplay'])v.addEventListener(event,()=>{notifyDecodedFrame(c,v);if(event==='seeked'&&v.requestVideoFrameCallback){v.requestVideoFrameCallback(()=>notifyDecodedFrame(c,v))}})}return v}
+// La previsualización puede usar una copia liviana; previewOriginals la evita al grabar en tiempo real.
+let previewOriginals=false;
+function dropEl(id){const el=mediaEls.get(id);if(!el||el instanceof HTMLImageElement)return;try{el.pause();el.removeAttribute('src');el.load()}catch(_){}mediaEls.delete(id)}
+function dropVideoEls(assetId=null){for(const c of state.clips)if(c.track[0]==='V'&&(!assetId||c.assetId===assetId)){dropEl(c.id);if(tails.has(c.id)){dropEl('tail:'+c.id);tails.delete(c.id)}}}
+// Cada <video> retiene un decodificador: en el celular hay pocos. Se conservan solo los usados hace menos.
+function trimVideoEls(inUse){
+ if(state.exporting)return;
+ const idle=[...mediaEls].filter(([id,el])=>el.tagName==='VIDEO'&&!inUse.has(id)&&!id.startsWith('tail:'));
+ const keep=matchMedia('(max-width:760px)').matches?2:5;if(idle.length<=keep)return;
+ idle.sort((x,y)=>(y[1]._used||0)-(x[1]._used||0));for(const [id] of idle.slice(keep))dropEl(id);
+}
+function clipElement(c){if(!c)return null;const a=assetOf(c);if(!a)return null;if(a.kind==='image')return a.image;if(mediaEls.has(c.id))return mediaEls.get(c.id);const isV=c.track[0]==='V',v=document.createElement(isV&&a.kind!=='audio'?'video':'audio');v.preload='auto';v.playsInline=true;v.src=isV&&a.proxyUrl&&!previewOriginals?a.proxyUrl:a.url;v.style.display='none';v.muted=c.track[0]==='V';v.volume=clamp((c.volume||0)/100,0,1);mediaEls.set(c.id,v);if(isV&&a.kind==='video'){v.addEventListener('loadedmetadata',()=>{if(!state.exporting&&mediaEls.get(c.id)===v){syncPlayers(state.playing);if(!state.playing)draw()}});for(const event of ['seeked','loadeddata','canplay'])v.addEventListener(event,()=>{notifyDecodedFrame(c,v);if(event==='seeked'&&v.requestVideoFrameCallback){v.requestVideoFrameCallback(()=>notifyDecodedFrame(c,v))}})}return v}
 // Preserve the most recent valid frame while asynchronous seeks resolve (scrubbing).
 function captureFrame(c,el){
  if(!el||el.readyState<2||el.seeking||!el.videoWidth)return;
@@ -535,21 +547,36 @@ function releaseTail(id,tail){
 }
 function positionPlayer(el,target,asset,running){
  if(el.readyState<1)return;
- const time=clamp(target,0,Math.max(0,asset.duration-.005));
- const diff=time-el.currentTime;
- if(Math.abs(diff)>(running?.155:.012)&&(!running||!el.seeking)){
-  try{el.currentTime=time}catch(_){}
+ const end=Math.min(asset.duration,Number.isFinite(el.duration)?el.duration:Infinity),time=clamp(target,0,Math.max(0,end-.005));
+ const diff=time-el.currentTime,far=Math.abs(diff),sy=el._sync||(el._sync={at:0,lat:.12,tries:0,from:0});
+ if(!running){
+  sy.tries=0;sy.at=0;
+  if(far>.012)try{el.currentTime=time}catch(_){}
+  if(!el.paused)el.pause();
+  return;
  }
- if(running&&el.muted&&el.tagName==='VIDEO'){
-  const rate=Math.abs(diff)>.035&&Math.abs(diff)<.155?clamp(1+diff*.8,.93,1.1):1;
+ const isVideo=el.tagName==='VIDEO';
+ if(!el.seeking){
+  // Un salto congela la imagen mientras dura. Si el equipo no da abasto, repetirlo la deja congelada siempre:
+  // se tolera un atraso proporcional a lo que cuesta saltar y se espera cada vez más entre saltos.
+  const limit=isVideo?clamp(sy.lat*1.6,.3,2.2):.2,now=performance.now(),wait=sy.at?Math.min(5000,600*2**sy.tries):0;
+  if(far>limit&&now-sy.at>wait){
+   sy.tries=sy.at&&now-sy.at<9000?Math.min(5,sy.tries+1):0;sy.at=sy.from=now;
+   if(isVideo&&sy.tries>=1)window.zovviPreviewStruggles?.(asset);
+   el.addEventListener('seeked',()=>{const n=performance.now();sy.lat=clamp(sy.lat*.4+(n-sy.from)/1000*.6,.05,2);sy.at=n},{once:true});
+   // Se apunta adonde va a estar el cursor cuando el salto termine.
+   try{el.currentTime=Math.min(Math.max(0,end-.005),time+(diff>0?sy.lat:0))}catch(_){}
+  }
+ }
+ if(isVideo&&el.muted){
+  const rate=far>.035?clamp(1+diff*.8,.8,1.2):1;
   if(Math.abs(rate-el.playbackRate)>.01)el.playbackRate=rate;
  }
- if(running&&el.paused)el.play().catch(()=>{});
- if(!running&&!el.paused)el.pause();
+ if(el.paused&&time<end-.03)el.play().catch(()=>{});
 }
 function previewTime(){return Math.min(state.t,Math.max(0,state.duration-.005))}
 function syncPlayers(playing){
- const t=previewTime(),needed=new Set(),pausedOutgoing=new Map();
+ const t=previewTime(),needed=new Set(),pausedOutgoing=new Map(),inUse=new Set();
  for(const n of state.clips){
   if(t<n.start-(playing?.65:0)||t>=n.start+clipDur(n))continue;
   const tx=transitionPrevious(n);
@@ -576,10 +603,11 @@ function syncPlayers(playing){
    const idle=mediaEls.get(c.id);if(idle&&!idle.paused)idle.pause();
    continue;
   }
-  const el=clipElement(c);
+  const el=clipElement(c);inUse.add(c.id);el._used=performance.now();
   el.muted=!audio||c.muted;el.volume=clamp((c.volume??100)/100,0,1);
   positionPlayer(el,outgoing??(warm?c.in:c.in+t-c.start),a,playing&&active);
  }
+ trimVideoEls(inUse);
 }
 
 function parseSRT(raw){const parse=t=>{let m=t.trim().replace(',','.').match(/(?:(\d+):)?(\d+):(\d+(?:\.\d+)?)/);return m?Number(m[1]||0)*3600+Number(m[2])*60+Number(m[3]):NaN};return raw.replace(/^\uFEFF/,'').replace(/\r/g,'').trim().split(/\n\s*\n/).map(b=>{const l=b.split('\n'),ix=l.findIndex(x=>x.includes('-->'));if(ix<0)return null;const [a,z]=l[ix].split('-->');const start=parse(a),end=parse(z);let text=l.slice(ix+1).join('\n').replace(/<[^>]*>/g,'').trim();return Number.isFinite(start)&&Number.isFinite(end)&&end>start&&text?{id:uid('cu'),start,end,text,words:[],style:null}:null}).filter(Boolean).sort((a,b)=>a.start-b.start)}
@@ -652,7 +680,7 @@ function previewFramesReady(t){
   const cached=state.frameCache.get(c.id),el=mediaEls.get(c.id);
   // En reproducción, el elemento puede estar listo aunque el fotograma anterior ya esté vencido.
   if(state.playing && el && !el.seeking && el.readyState>=2 &&
-     Math.abs(el.currentTime-time)<=.23)continue;
+     Math.abs(el.currentTime-time)<=3)continue;
   if(!cached||Math.abs(cached.at-time)>.09||el?.seeking)return false;
  }
  return true;
@@ -668,7 +696,7 @@ function renderVideo(ctx,w,h,t,preview=false){
   const a=assetOf(c),override=exportFrameOverrides?.get(c.id),v=override||clipElement(c);if(!a||!v)return;
   let src=v;
   if(a.kind==='video'&&!override){
-     if(v.readyState>=2&&!v.seeking)captureFrame(c,v);
+     if(v.readyState>=2&&!v.seeking){const n=performance.now();if(!preview||!state.playing||n-(v._cap||0)>400){v._cap=n;captureFrame(c,v)}}
    else src=state.frameCache.get(c.id)?.canvas||null;
    if(!src)return;
   }
@@ -775,7 +803,7 @@ function overlayBounds(){
  const cv=$('previewCanvas'),W=cv.width,H=cv.height,sel=state.selection;if(!sel)return null;
  if(sel.kind==='cue'){const r=state.previewBounds;if(!r||r.cue.id!==sel.id)return null;const b=r.bounds;return{l:b.left/W,t:b.top/H,r:b.right/W,b:b.bottom/H}}
  if(sel.kind==='title'){const o=state.titles.find(x=>x.id===sel.id);if(!o||state.t<o.start||state.t>=o.start+o.duration)return null;return state.titleBounds?.get(o.id)||null}
- if(sel.kind==='clip'){const c=state.clips.find(x=>x.id===sel.id),a=c&&assetOf(c),el=c&&clipElement(c);if(!a||a.kind!=='image'||!el||state.t<c.start||state.t>=totalClipEnd(c))return null;
+ if(sel.kind==='clip'){const c=state.clips.find(x=>x.id===sel.id),a=c&&assetOf(c),el=a?.kind==='image'&&clipElement(c);if(!a||a.kind!=='image'||!el||state.t<c.start||state.t>=totalClipEnd(c))return null;
   const sw=el.naturalWidth||1,sh=el.naturalHeight||1,f=Math.max(W/sw,H/sh)*clamp((c.scale||100)/100,.1,4),dw=sw*f,dh=sh*f,l=(W-dw)/2+(c.x||0)*W/100,t=(H-dh)/2+(c.y||0)*H/100;return{l:l/W,t:t/H,r:(l+dw)/W,b:(t+dh)/H}}
  return null}
 function updateSelectionOverlay(){const bb=$('captionBounds'),B=overlayBounds();if(!B){bb.hidden=true;return}bb.hidden=false;bb.style.left=100*B.l+'%';bb.style.top=100*B.t+'%';bb.style.width=Math.max(1,100*(B.r-B.l))+'%';bb.style.height=Math.max(1,100*(B.b-B.t))+'%'}
@@ -1066,7 +1094,8 @@ function crc(data){let c=0xffffffff;for(let i=0;i<data.length;i++)c=CRC_TABLE[(c
 function zipStore(entries){let local=[],central=[],offset=0;const encode=new TextEncoder();for(const entry of entries){let name=encode.encode(entry.name),data=entry.bytes instanceof Uint8Array?entry.bytes:encode.encode(entry.bytes),checksum=crc(data),header=new Uint8Array(30+name.length),hd=new DataView(header.buffer);hd.setUint32(0,0x04034b50,true);hd.setUint16(4,20,true);hd.setUint16(6,0x800,true);hd.setUint32(14,checksum,true);hd.setUint32(18,data.length,true);hd.setUint32(22,data.length,true);hd.setUint16(26,name.length,true);header.set(name,30);local.push(header,data);let cd=new Uint8Array(46+name.length),dv=new DataView(cd.buffer);dv.setUint32(0,0x02014b50,true);dv.setUint16(4,20,true);dv.setUint16(6,20,true);dv.setUint16(8,0x800,true);dv.setUint32(16,checksum,true);dv.setUint32(20,data.length,true);dv.setUint32(24,data.length,true);dv.setUint16(28,name.length,true);dv.setUint32(42,offset,true);cd.set(name,46);central.push(cd);offset+=header.length+data.length}const end=new Uint8Array(22),ev=new DataView(end.buffer),cent=central.reduce((n,a)=>n+a.length,0);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,entries.length,true);ev.setUint16(10,entries.length,true);ev.setUint32(12,cent,true);ev.setUint32(16,offset,true);return new Blob([...local,...central,end],{type:'application/zip'})}
 async function exportPng(toFolder=false){await ensureExportFonts();if(!state.cues.length&&!state.titles.length)return toast('Primero cargá subtítulos o agregá texto.',true);if(toFolder&&!window.showDirectoryPicker)return toast('Elegí Chrome/Edge en PC para guardar directamente en una carpeta.',true);const duration=state.duration,F=fps(),total=Math.ceil(duration*F),name=PRODUCT.name+'_PNG_Sequence',entries=[];if(!toFolder&&total>1800&&!confirm(`Se crearán ${total} imágenes. El ZIP puede consumir mucha memoria. Recomendamos usar “PNG a carpeta”. ¿Continuar?`))return;let dir;if(toFolder){dir=await window.showDirectoryPicker({mode:'readwrite'})}
  const c=outputCanvas(),ctx=c.getContext('2d'),old=state.t;let stopped=0;play(false);try{for(let i=0;i<total;i++){if(state.cancelExport)throw Error('Cancelado');const t=Math.min(i/F,duration-.001);await seekVideoTo(t);renderComposite(ctx,c.width,c.height,t,{transparent:true});const b=await pngBlob(c);if(toFolder){let f=await dir.getFileHandle(`subtitle_${String(i+1).padStart(6,'0')}.png`,{create:true}),w=await f.createWritable();await w.write(b);await w.close()}else entries.push({name:`${name}/subtitle_${String(i+1).padStart(6,'0')}.png`,bytes:new Uint8Array(await b.arrayBuffer())});if(i%10===0||i===total-1){setProgress((i+1)/total,`PNG: ${i+1}/${total} fotogramas`);await new Promise(r=>setTimeout(r,0))}}if(!toFolder){entries.push({name:`${name}/LEEME.txt`,bytes:`ZOVVI · Secuencia PNG con transparencia\n${c.width} x ${c.height}\n${F} FPS · ${duration.toFixed(3)} s\nImportar como Image Sequence en Adobe Premiere Pro desde fotograma 000001.`});download(name+'.zip',zipStore(entries))}toast(`Exportación PNG completada: ${total} fotogramas.`)}finally{setTime(old)}}
-async function exportDraft(){await ensureExportFonts();if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw Error('WebM no está soportado en este navegador.');const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));if(!mime)throw Error('No hay codificador WebM disponible.');const out=outputCanvas(),ctx=out.getContext('2d'),duration=state.duration,F=fps(),old=state.t;play(false);const mixed=await audioMix(duration);const stream=out.captureStream(F);let ac=null,bsource=null,extra=[];if(mixed){ac=new AudioContext({sampleRate:mixed.sampleRate});const dest=ac.createMediaStreamDestination();bsource=ac.createBufferSource();bsource.buffer=mixed;bsource.connect(dest);extra=dest.stream.getAudioTracks();extra.forEach(t=>stream.addTrack(t))}
+async function exportDraft(){previewOriginals=true;dropVideoEls();try{return await recordDraft()}finally{previewOriginals=false;dropVideoEls();syncPlayers(false);draw()}}
+async function recordDraft(){await ensureExportFonts();if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw Error('WebM no está soportado en este navegador.');const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));if(!mime)throw Error('No hay codificador WebM disponible.');const out=outputCanvas(),ctx=out.getContext('2d'),duration=state.duration,F=fps(),old=state.t;play(false);const mixed=await audioMix(duration);const stream=out.captureStream(F);let ac=null,bsource=null,extra=[];if(mixed){ac=new AudioContext({sampleRate:mixed.sampleRate});const dest=ac.createMediaStreamDestination();bsource=ac.createBufferSource();bsource.buffer=mixed;bsource.connect(dest);extra=dest.stream.getAudioTracks();extra.forEach(t=>stream.addTrack(t))}
  const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Math.round(out.width*out.height*F*.15)+3000000});let chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const done=new Promise((ok,bad)=>{recorder.onstop=ok;recorder.onerror=e=>bad(e.error||Error('Error de codificación'))});let started=performance.now();try{await seekVideoTo(0);renderComposite(ctx,out.width,out.height,0);recorder.start(500);started=performance.now();if(bsource){await ac.resume();bsource.start()}while(!state.cancelExport){let t=(performance.now()-started)/1000;if(t>=duration)break;await seekVideoTo(t);renderComposite(ctx,out.width,out.height,t);setProgress(t/duration,`Grabando WebM: ${t.toFixed(1)} / ${duration.toFixed(1)} s`);await new Promise(r=>setTimeout(r,Math.max(10,1000/F)))}recorder.stop();await done;if(state.cancelExport)throw Error('Cancelado');const blob=new Blob(chunks,{type:mime});if(!blob.size)throw Error('La grabación no produjo fotogramas.');download(PRODUCT.name+'_Viral_Video.webm',blob);toast('WebM exportado. Revisá audio y sincronización.')}
  finally{if(recorder.state!=='inactive')try{recorder.stop()}catch(e){}stream.getTracks().forEach(t=>t.stop());if(ac)await ac.close();setTime(old)}}
 
@@ -1226,7 +1255,7 @@ function openTool(tab){if(tab==='timeline'){document.querySelector('.timelineAre
 function openExport(){$('exportModal').hidden=false;$('exportStatus').textContent='Seleccioná un formato de exportación.';if(matchMedia('(max-width:760px)').matches)$('toolPanel').classList.remove('open')}
 function setCapSection(tab){document.querySelectorAll('[data-capsect]').forEach(el=>el.classList.toggle('segActive',el.dataset.capsect===tab));document.querySelectorAll('[data-capview]').forEach(el=>el.hidden=el.dataset.capview!==tab);if(tab==='sync')paintWordEditor()}
 function showDemo(){snapshot('carga de demo');state.cues=[{id:uid('cu'),start:0,end:2.2,text:'MAKE IT VIRAL',words:[],style:null},{id:uid('cu'),start:2.2,end:4.6,text:'Subtítulos que impactan',words:[],style:null},{id:uid('cu'),start:4.6,end:7,text:'Editá, animá y compartí',words:[],style:null},{id:uid('cu'),start:7,end:9.2,text:'ZOVVI · Viral Video Editor',words:[],style:null}];state.selection={kind:'cue',id:state.cues[0].id};state.t=.12;recalc();refresh();$('viewerEmpty').hidden=true;toast('Demo cargada. Elegí un preset y previsualizá.');}
-function resetProject(){if(!confirm('¿Reiniciar el proyecto y descartar la edición actual?'))return;clearTimeout(state.autoSavePending);play(false);clearMediaRuntime();state.projectId=crypto.randomUUID?.()||String(Date.now());state.projectAssetMeta=[];state.dirty=false;state.clips=[];state.cues=[];state.titles=[];state.selection=null;state.history=[];state.future=[];state.style=deep(PRESETS[0]);state.preset='classic';state.t=0;state.zoom=1;state.panX=0;state.panY=0;state.followPlayhead=false;$('followPlayheadBtn').classList.remove('activeFollow');$('followPlayheadBtn').setAttribute('aria-pressed','false');$('projectName').value='Mi proyecto viral';rememberSettings();try{localStorage.removeItem(PRODUCT.storage)}catch(_){}recalc();resizeStage();applyViewerTransform();refresh();databasePut('projects',{id:'__latest',updated:Date.now(),snapshot:projectSnap()}).catch(e=>console.warn('No se pudo guardar el estado vacío:',e));$('saveIndicator').textContent='Proyecto nuevo';toast('Proyecto reiniciado.')}
+function blankProject(){resetHistory();state.projectLang=null;play(false);clearMediaRuntime();state.projectId=crypto.randomUUID?.()||String(Date.now());state.projectAssetMeta=[];state.dirty=false;state.clips=[];state.cues=[];state.titles=[];state.selection=null;state.style=deep(PRESETS[0]);state.preset='classic';state.t=0;state.zoom=1;state.panX=0;state.panY=0;state.followPlayhead=false;$('followPlayheadBtn').classList.remove('activeFollow');$('followPlayheadBtn').setAttribute('aria-pressed','false');$('projectName').value='Mi proyecto viral';rememberSettings();try{localStorage.removeItem(PRODUCT.storage)}catch(_){}recalc();resizeStage();applyViewerTransform();refresh();databasePut('projects',{id:'__latest',updated:Date.now(),snapshot:projectSnap()}).catch(e=>console.warn('No se pudo guardar el estado vacío:',e));$('saveIndicator').textContent='Proyecto nuevo';toast('Proyecto nuevo. Importá un video para empezar.')}
 function applyTransitionPreset(value){const c=selectedClip();if(!c||!c.track.startsWith('V'))return toast('Seleccioná el segundo clip de video en la timeline.',true);if(value!=='none'&&!state.clips.some(p=>p!==c&&p.track===c.track&&Math.abs(totalClipEnd(p)-c.start)<.075))return toast('La transición necesita un clip anterior contiguo en la misma pista.',true);snapshot('cambio de transición');c.transition=value;c.transDuration=.55;syncPlayers(false);refresh();toast('Transición aplicada: '+({crossfade:'Fundido',whipCut:'Barrido',zoomCut:'Zoom'}[value]||value))}
 function paintTransitions(){const grid=$('transitionGrid');if(!grid)return;grid.replaceChildren();for(const [name,value,icon] of [['Fundido','crossfade','◐'],['Barrido','whipCut','⇆'],['Zoom','zoomCut','◉']]){const b=document.createElement('button');b.className='transitionTile';b.innerHTML=`<span aria-hidden="true">${icon}</span><small>${name}</small>`;b.onclick=()=>applyTransitionPreset(value);grid.append(b)}}
 function resizeTimeline(delta){if(matchMedia('(max-width:760px)').matches)return;const shell=document.querySelector('.editorShell'),height=shell.getBoundingClientRect().height;const current=parseFloat(getComputedStyle(shell).getPropertyValue('--timeline-height'))||parseFloat(getComputedStyle(document.querySelector('.timelineArea')).height)||330;const next=clamp(current+delta,210,Math.max(220,height-285));shell.style.setProperty('--timeline-height',next+'px');requestAnimationFrame(resizeStage)}
@@ -1294,7 +1323,7 @@ function attachUi(){
  $('applyAllStyle').onclick=()=>{snapshot('estilo para todos los subtítulos');const c=selectedCue();state.style=deep(styleFor(c));state.cues.forEach(q=>q.style=null);refresh();toast('Preset aplicado a todos.')};$('saveStyleBtn').onclick=()=>{const c=selectedCue(),s=styleFor(c);download(PRODUCT.name+'_preset.json',new Blob([JSON.stringify({name:s.name||'Mi preset',style:s},null,2)],{type:'application/json'}))};$('customPresetFile').onchange=async e=>{try{let p=JSON.parse(await e.target.files[0].text());if(!p.style||!p.style.font)throw Error('Preset inválido');snapshot('importación de preset');state.style={...deep(PRESETS[0]),...sanitizeStyle(p.style)};state.preset='custom';state.cues.forEach(c=>c.style=null);refresh();toast('Preset importado.')}catch(err){toast(err.message,true)}e.target.value=''};
  $('fontFiles').onchange=async e=>{let count=0;for(const f of [...e.target.files]){try{const name=f.name.replace(/\.[^/.]+$/,'').replace(/[^\p{L}\p{N}_ .-]/gu,'').slice(0,64)||'Fuente personalizada';const face=new FontFace(name,await f.arrayBuffer());await face.load();document.fonts.add(face);if(!fontChoices.includes(name))fontChoices.push(name);count++}catch(err){toast('No se pudo cargar '+f.name,true)}}$('fontFiles').value='';renderInspector();toast(count+' tipografía(s) disponibles en este proyecto. Volvé a cargarlas al reabrir.');paintPresets();draw()};
  $('addTextBtn').onclick=addTitle;const fxs=[['none','Sin efecto'],['zoomIn','Zoom In'],['zoomOut','Zoom Out'],['punch','Punch Zoom'],['panLeft','Pan Left'],['panRight','Pan Right']];for(const [id,name] of fxs){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{const c=selectedClip();if(!c||!c.track.startsWith('V'))return toast('Seleccioná un clip de video.',true);snapshot('efecto de video');c.effect=id;renderInspector();toast('Aplicado: '+name)};$('videoFxGrid').append(b)}
- $('saveBtn').onclick=saveProject;$('resetProjectBtn').onclick=resetProject;$('restoreDraftBtn').onclick=()=>restorePersistedDraft().catch(e=>toast(e.message,true));$('exportJump').onclick=openExport;$('closeExport').onclick=()=>$('exportModal').hidden=true;document.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>beginExport(b.dataset.export));$('cancelExport').onclick=()=>{state.cancelExport=true;toast('Cancelando exportación…')};
+ $('saveBtn').onclick=saveProject;$('restoreDraftBtn').onclick=()=>restorePersistedDraft().catch(e=>toast(e.message,true));$('exportJump').onclick=openExport;$('closeExport').onclick=()=>$('exportModal').hidden=true;document.querySelectorAll('[data-export]').forEach(b=>b.onclick=()=>beginExport(b.dataset.export));$('cancelExport').onclick=()=>{state.cancelExport=true;toast('Cancelando exportación…')};
  $('relinkFiles').onchange=async e=>{const list=[...e.target.files];let linked=0;for(const f of list){const type=f.type.startsWith('audio/')?'audio':f.type.startsWith('image/')?'image':'video';try{const namedMeta=(state.projectAssetMeta||[]).find(x=>x.name===f.name&&x.kind===type);if(namedMeta&&namedMeta.size!==f.size){toast('El tamaño de '+f.name+' no coincide con el medio original. No se vinculó.',true);continue}const meta=namedMeta||null;const targets=state.clips.filter(c=>!assetOf(c)&&((meta&&c.assetId===meta.id)||(!meta&&c.name===f.name)));if(!targets.length){toast('No hay clips pendientes que coincidan con '+f.name+'.',true);continue}const a=await installAsset(f,type,meta?.id||null);for(const c of targets)c.assetId=a.id;linked+=targets.length}catch(err){toast('No se pudo vincular '+f.name+': '+err.message,true)}}if(linked){const referenced=new Set(state.clips.map(c=>c.assetId));const allMeta=[...(state.projectAssetMeta||[]),...[...state.assets.values()].map(a=>({id:a.id,name:a.name,kind:a.kind,type:a.type,size:a.size,duration:a.duration}))];state.projectAssetMeta=[...new Map(allMeta.map(x=>[x.id,x])).values()].filter(x=>referenced.has(x.id)||state.assets.has(x.id));recalc();scheduleAutoSave();toast(linked+' clip(s) recuperados correctamente.')}refresh();e.target.value=''};
  window.addEventListener('resize',()=>{resizeStage();renderTimeline()});
  document.addEventListener('keydown',e=>{const inForm=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject();return}const typing=e.target.isContentEditable||e.target.matches('textarea,input:not([type=checkbox],[type=range],[type=color],[type=button])');
@@ -5512,4 +5541,142 @@ document.addEventListener('click',e=>{
 window.__zovviV120={applyLayout,showDone,get layout(){return L}};
 })();
 </script>
+<style id="zovvi-v121-style">
+/* ZOVVI v1.21 · nuevo proyecto y copia liviana */
+#newProjectBtn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#saveProjectBtn2,#openProjectBtn,#resetProjectBtn,#proxyClear{margin-top:8px}
+#zNew .modalCard{width:min(480px,100%)}
+#zNew h2{margin:5px 0 0;font-size:20px}
+#zNew .zNewText{margin:4px 0 12px;line-height:1.55;color:#d3dde7;font-size:13px}
+#zNew .zNewOpts{display:grid;gap:8px}
+#zNew .zNewOpts button{text-align:left;padding:12px 14px;background:#202a36;border:1px solid #3d4d60;border-radius:10px;font-weight:700;font-size:13px;min-height:44px}
+#zNew .zNewOpts button small{display:block;font-weight:500;font-size:11px;opacity:.85;margin-top:3px;line-height:1.4}
+#zNew .zNewOpts button.main{background:var(--mint);border-color:var(--mint);color:#0b2825}
+#zNew .zNewOpts button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#zProxyPill{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:12;max-width:92%;padding:6px 12px;border-radius:99px;background:#101821e6;border:1px solid #3d6f68;color:#bff5e8;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#zProxyPill[hidden]{display:none}
+@media(max-width:760px){#newProjectBtn .lbl{display:none}#newProjectBtn{min-width:40px;padding-left:10px;padding-right:10px}}
+</style>
+<script id="zovvi-v121">
+/* ZOVVI v1.21 */
+(()=>{'use strict';
+/* ---------- 1) Nuevo proyecto ---------- */
+const hasWork=()=>!!(state.clips.length||state.cues.length||state.titles.length||state.assets.size);
+function startNewProject(){
+ if(!$('cancelAsr').disabled)$('cancelAsr').click();
+ if($('trCancel')&&!$('trCancel').disabled)$('trCancel').click();
+ cancelJobs();blankProject();openTool('media');
+ if(matchMedia('(max-width:760px)').matches)$('toolPanel').classList.remove('open');
+}
+function askNewProject(){
+ if(state.exporting)return toast('Hay una exportación en curso. Esperá a que termine o cancelala.',true);
+ if(!hasWork()){startNewProject();return}
+ if(state.playing)play(false);
+ let m=$('zNew');
+ if(!m){
+  m=document.createElement('div');m.id='zNew';m.className='modalBackdrop';m.hidden=true;
+  m.innerHTML='<div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="zNewT"><div class="modalHeader"><div><span class="eyebrow">NUEVO PROYECTO</span><h2 id="zNewT">¿Guardar el proyecto actual?</h2></div><button class="ghostBtn" id="zNewX" type="button" aria-label="Cerrar">✕</button></div><p class="zNewText">Vas a empezar de cero. Si no lo guardás, la edición actual se pierde y no se puede deshacer. Tus videos originales no se borran.</p><div class="zNewOpts"><button type="button" class="main" id="zNewSave">Guardar y empezar uno nuevo<small>Descarga un archivo .json con la edición. Para seguirla después en este dispositivo: Ajustes → Abrir proyecto guardado.</small></button><button type="button" id="zNewDrop">Empezar sin guardar<small>Descarta la edición actual.</small></button><button type="button" id="zNewCancel">Cancelar</button></div></div>';
+  document.body.append(m);
+  const close=()=>{m.hidden=true;$('newProjectBtn').focus()};
+  m.addEventListener('pointerdown',e=>{if(e.target===m)close()});
+  $('zNewX').onclick=$('zNewCancel').onclick=close;
+  $('zNewSave').onclick=()=>{m.hidden=true;saveProject();startNewProject();toast('Proyecto guardado en tus descargas. Ya podés empezar uno nuevo.')};
+  $('zNewDrop').onclick=()=>{m.hidden=true;startNewProject()};
+  // Con la ventana abierta, los atajos del editor (Supr, espacio, Ctrl+Z) no deben tocar el proyecto.
+  document.addEventListener('keydown',e=>{if(m.hidden)return;e.stopPropagation();if(e.key==='Escape')close()},true);
+ }
+ m.hidden=false;setTimeout(()=>$('zNewSave').focus(),30);
+}
+$('newProjectBtn').onclick=$('resetProjectBtn').onclick=askNewProject;
+$('openProjectBtn').onclick=()=>$('projectFile').click();
+$('saveProjectBtn2').onclick=saveProject;
+
+/* ---------- 2) Copia liviana (proxy) para el preview ----------
+   Solo la usa la previsualización. La exportación lee siempre a.file, el original. */
+const KEY='zovvi-proxy',MAXSIDE=540,small=()=>matchMedia('(max-width:760px)').matches||matchMedia('(pointer:coarse)').matches;
+const mode=()=>{try{return localStorage.getItem(KEY)||'auto'}catch(e){return 'auto'}};
+let queue=[],running=null,epoch=0;
+const pill=document.createElement('div');pill.id='zProxyPill';pill.hidden=true;pill.setAttribute('role','status');$('viewerViewport').append(pill);
+const alive=(a,ep)=>ep===epoch&&state.assets.get(a.id)===a&&mode()!=='off';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function heavy(a){
+ const side=Math.min(a.width,a.height),mbps=a.size*8/Math.max(.1,a.duration)/1e6;
+ return side>1080||(side>720&&(small()||mbps>12))||mbps>25;
+}
+function tooLong(a){return a.duration>(small()?900:1800)}
+function want(a,force=false){
+ if(!a||a.kind!=='video'||a.proxyUrl||a.proxyState||!a.file||mode()==='off'||Math.min(a.width,a.height)<=MAXSIDE||tooLong(a)||!(force||heavy(a)))return;
+ a.proxyState='cola';queue.push(a);pump();
+}
+function cancelJobs(){epoch++;queue=[];pill.hidden=true}
+function use(a,blob){
+ a.proxyBlob=blob;a.proxyUrl=URL.createObjectURL(blob);a.proxyState='lista';
+ const swap=()=>{if(state.assets.get(a.id)!==a)return;if(state.playing||state.exporting)return void setTimeout(swap,300);dropVideoEls(a.id);syncPlayers(false);draw()};swap();
+}
+async function pump(){
+ if(running||!queue.length)return;const a=queue.shift(),ep=epoch;running=a;
+ try{
+  if(!alive(a,ep))return;
+  let rec=null;try{rec=await databaseGet('media','proxy:'+a.id)}catch(e){}
+  if(rec?.file&&rec.size===a.size&&rec.name===a.name){if(alive(a,ep))use(a,rec.file);return}
+  const t0=performance.now(),blob=await build(a,ep);
+  if(!blob||!alive(a,ep)){a.proxyState=null;return}
+  use(a,blob);console.info('[ZOVVI v1.21] copia liviana',a.name,Math.round(blob.size/1e5)/10+' MB',Math.round((performance.now()-t0)/100)/10+' s');
+  toast('Copia liviana lista: el preview de '+a.name+' va a ir más fluido. La exportación usa el original.');
+  try{const q=await navigator.storage?.estimate?.();if(!q?.quota||q.usage+blob.size<q.quota*.9)await databasePut('media',{id:'proxy:'+a.id,name:a.name,kind:'proxy',size:a.size,file:blob})}catch(e){console.warn('Copia liviana no persistida:',e)}
+ }catch(e){a.proxyState='error';console.warn('[ZOVVI v1.21] no se pudo crear la copia liviana de',a.name,e)}
+ finally{running=null;pill.hidden=true;pump()}
+}
+async function build(a,ep){
+ if(!window.VideoEncoder||!window.VideoDecoder)throw Error('WebCodecs no disponible');
+ const MB=await videoLibrary(),k=MAXSIDE/Math.min(a.width,a.height),W=Math.round(a.width*k/2)*2,H=Math.round(a.height*k/2)*2,bitrate=2200000;
+ const codec=await MB.canEncodeVideo('avc',{width:W,height:H,bitrate})?'avc':await MB.canEncodeVideo('vp8',{width:W,height:H,bitrate})?'vp8':null;
+ if(!codec)throw Error('Sin codificador para la copia liviana');
+ const input=new MB.Input({source:new MB.BlobSource(a.file),formats:MB.ALL_FORMATS});let out=null,done=false;
+ try{
+  const track=await input.getPrimaryVideoTrack();if(!track||!await track.canDecode())throw Error('Este equipo no puede decodificar el video');
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d',{alpha:false}),target=new MB.BufferTarget();
+  out=new MB.Output({format:codec==='avc'?new MB.Mp4OutputFormat({fastStart:'in-memory'}):new MB.WebMOutputFormat(),target});
+  // Un fotograma clave cada medio segundo: saltar a cualquier punto es casi inmediato.
+  const src=new MB.CanvasSource(cv,{codec,bitrate,keyFrameInterval:.5});out.addVideoTrack(src);await out.start();
+  let pend=null,last=-1,shown=0;const STEP=1/30-.004;
+  const flush=async end=>{if(pend===null)return;await src.add(pend,Math.max(.001,end-pend));pend=null};
+  for await(const s of new MB.VideoSampleSink(track).samples()){
+   let ts;
+   try{
+    if(!alive(a,ep))return null;
+    ts=Math.max(0,s.timestamp);
+    if(last>=0&&ts-last<STEP)continue;
+    await flush(ts);
+    s.draw(ctx,0,0,W,H);pend=ts;last=ts;
+   }finally{s.close()}
+   const now=performance.now();
+   if(now-shown>250){shown=now;pill.textContent='⚡ Preparando copia liviana… '+Math.min(99,Math.round(100*ts/a.duration))+' % · ya podés editar';pill.hidden=false;await sleep(0)}
+   // No competir por el decodificador mientras se reproduce, exporta o transcribe.
+   while(alive(a,ep)&&(state.playing||state.exporting||!$('cancelAsr').disabled)){pill.hidden=true;await sleep(200)}
+  }
+  await flush(Math.max(a.duration,last+1/30));src.close();await out.finalize();done=true;
+  if(!target.buffer?.byteLength)throw Error('Copia vacía');
+  return new Blob([target.buffer],{type:codec==='avc'?'video/mp4':'video/webm'});
+ }finally{if(out&&!done)await out.cancel().catch(()=>{});input.dispose()}
+}
+const _install=installAsset;
+installAsset=async function(){const a=await _install.apply(this,arguments);setTimeout(()=>want(a),400);return a};
+const _clear=clearMediaRuntime;
+clearMediaRuntime=function(){cancelJobs();for(const a of state.assets.values())if(a.proxyUrl)URL.revokeObjectURL(a.proxyUrl);return _clear.apply(this,arguments)};
+window.zovviPreviewStruggles=a=>want(a,true);
+const sel=$('proxyMode');sel.value=mode();
+sel.onchange=()=>{
+ try{localStorage.setItem(KEY,sel.value)}catch(e){}
+ if(sel.value==='off'){cancelJobs();for(const a of state.assets.values()){if(a.proxyUrl)URL.revokeObjectURL(a.proxyUrl);a.proxyUrl=null;a.proxyState=null;dropVideoEls(a.id)}syncPlayers(state.playing);draw()}
+ else for(const a of state.assets.values())want(a);
+};
+$('proxyClear').onclick=async()=>{
+ try{const db=await zovviDatabase();await new Promise((ok,bad)=>{const tx=db.transaction('media','readwrite');tx.objectStore('media').delete(IDBKeyRange.bound('proxy:','proxy:\uffff'));tx.oncomplete=ok;tx.onerror=()=>bad(tx.error)});toast('Se borraron las copias livianas guardadas. Tus videos originales siguen intactos.')}
+ catch(e){toast('No se pudieron borrar: '+(e.message||e),true)}
+};
+window.__zovviV121={askNewProject,get busy(){return running?.name||null},want,build};
+})();
+</script>
+
 </body></html>

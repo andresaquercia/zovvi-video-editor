@@ -1,4 +1,4 @@
-/* ZOVVI v1.20 — Service Worker (diseño flexible, color de imagen, resumen de subtítulos; el nombre de la caché NO cambia, para conservar los modelos ya descargados)
+/* ZOVVI v1.21 — Service Worker (nuevo proyecto, preview sin congelarse, copia liviana del video; el nombre de la caché NO cambia, para conservar los modelos ya descargados)
    Cachea la app y los recursos de Transformers/Hugging Face que se descarguen
    mientras hay conexión. Los modelos grandes siguen sujetos al espacio disponible.
 */
