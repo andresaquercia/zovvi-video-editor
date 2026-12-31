@@ -5,7 +5,7 @@
  <meta name="theme-color" content="#0d0f14"><meta name="description" content="ZOVVI · Viral Video Editor · Make It Viral. BY ANDRES Q.">
  <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>ZOVVI — Viral Video Editor · By Andres Q. · v1.21</title>
+<title>ZOVVI — Viral Video Editor · By Andres Q. · v1.22</title>
  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Jost:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&family=Instrument+Sans:wght@500;600;700&family=Caveat:wght@600;700&family=DM+Serif+Display&family=Outfit:wght@500;600;700;800&family=League+Spartan:wght@500;700;800&family=Manrope:wght@500;600;700;800&family=Fraunces:wght@600;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@600;700;800&family=Source+Serif+4:wght@500;600;700;800&display=swap">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,7 +188,7 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
 
 <div class="app">
 <header class="topbar">
- <div class="brandWrap"><div class="logo" aria-label="ZOVVI">ZO<span>VV</span>I<i></i></div><div class="brandText"><b>Viral Video Editor</b><small>Make It Viral. <span id="brandVersion">BY ANDRES Q. · v1.21</span></small></div></div>
+ <div class="brandWrap"><div class="logo" aria-label="ZOVVI">ZO<span>VV</span>I<i></i></div><div class="brandText"><b>Viral Video Editor</b><small>Make It Viral. <span id="brandVersion">BY ANDRES Q. · v1.22</span></small></div></div>
  <div class="projectWrap"><input id="projectName" aria-label="Nombre del proyecto" value="Mi proyecto viral" maxlength="80"><span class="saved" id="saveIndicator">Proyecto local</span></div>
  <div class="topActions"><button class="ghostBtn toolHelp" id="undoBtn" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ghostBtn toolHelp" id="redoBtn" title="Rehacer (Ctrl+Y o Ctrl+Mayús+Z)" aria-label="Rehacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="quietBtn" id="newProjectBtn" type="button" title="Empezar un proyecto nuevo" aria-label="Nuevo proyecto"><svg class="ic" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v6"/><path d="M9 15h6"/></svg><span class="lbl">Nuevo</span></button><button class="quietBtn desktopOnly" id="saveBtn">↧ Guardar proyecto</button><label class="quietBtn desktopOnly fileLabel" title="Abrir proyecto">↥ Abrir<input id="projectFile" type="file" accept=".json,application/json"></label><button class="primaryBtn" id="exportJump">Exportar <span>↗</span></button></div>
 </header>
@@ -232,7 +232,7 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
      <div class="progressTrack"><div id="trProgress"></div></div><p class="muted tiny" id="trStatus">Elegí los idiomas y tocá Traducir.</p></div>
     </div>
     <div data-capview="edit" hidden>
-     <p class="muted">Seleccioná una tarjeta en la barra horizontal para editar texto y duración.</p>
+     <p class="muted">Hacé doble clic en un subtítulo de la timeline para corregir el texto.</p>
      <button class="quietBtn fill" id="addCueBtn">＋ Agregar subtítulo</button><button class="quietBtn fill" id="splitCueBtn" title="Ubicá el cursor dentro del subtítulo seleccionado">✂ Dividir subtítulo en el cursor</button><button class="quietBtn fill" id="fixAllBtn">🛠 Arreglar todo</button><button class="quietBtn fill" id="editCueBtn">✎ Editar subtítulo elegido</button><div class="field"><label>Palabras por bloque (reagrupar transcripción)</label><select id="wordsPerCue"><option value="3">3</option><option value="5" selected>5</option><option value="7">7</option><option value="9">9</option></select></div><button class="quietBtn fill" id="regroupBtn">Reagrupar palabras</button>
     </div>
     <div data-capview="sync" hidden><p class="muted">Editá el inicio y final de las palabras del subtítulo seleccionado. Se conserva la separación original de Whisper cuando existe.</p><div id="wordTimingList" class="wordTimingList"></div><button class="primaryBtn fill" id="saveWordsBtn">Guardar tiempos de palabras</button></div>
@@ -273,7 +273,7 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
   <div class="timelineTop"><div><span class="eyebrow">TIMELINE</span> <span id="timelineDuration" class="tiny muted">00:10</span></div><div class="timelineButtons"><button id="splitBtn" class="smallAction" title="Dividir el clip o el subtítulo seleccionado en el cursor (S)">✂ Dividir</button><button id="copyBtn" class="smallAction" title="Copiar clip o bloque (Ctrl+C)">Copiar</button><button id="pasteBtn" class="smallAction" title="Pegar en el cursor (Ctrl+V)">Pegar</button><button id="duplicateBtn" class="smallAction" title="Duplicar seleccionado">⧉</button><button id="deleteBtn" class="smallAction iconOnly" title="Eliminar seleccionado (Supr)" aria-label="Eliminar seleccionado"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button><button id="unlinkBtn" class="smallAction" title="Separar o volver a vincular video y audio">⛓ Separar A/V</button><span class="thinDivider"></span><button id="timelineMinus" class="smallAction">−</button><span id="timelineZoomText" class="tiny muted">70 px/s</span><button id="timelinePlus" class="smallAction">＋</button><button id="followPlayheadBtn" class="smallAction" type="button" aria-pressed="false" title="Mantener visible el cursor durante la reproducción">⇥ Seguir cursor</button></div></div>
   <div class="timelineScroller" id="timelineScroller"><div class="timelineInner" id="timelineInner"><div class="ruler" id="ruler"></div><div id="trackRows"></div><div id="playhead" class="playhead"></div></div></div>
   <div id="tlNav"><button id="tlStart" type="button" title="Ir al inicio">⏮</button><button id="tlCursor" type="button" title="Centrar el cursor actual">◎ Cursor</button><input id="tlScrollBar" type="range" min="0" max="1000" value="0" aria-label="Desplazar la timeline"><button id="tlEnd" type="button" title="Ir al final del video">⏭ Final</button></div>
-  <div class="subtitleStripHead"><span class="eyebrow">SUBTÍTULOS Y TIEMPOS</span><span class="muted tiny">Doble clic para editar · Arrastrá en la pista para cambiar tiempos</span></div><div id="subtitleCards" class="subtitleCards"></div><div class="lineEntryBlock"><span class="eyebrow">ENTRADAS DEL SUBTÍTULO SELECCIONADO</span><div id="entryBars"></div></div>
+  <p id="tlHint" hidden>Doble clic en un subtítulo o texto para editarlo. Arrastralo para cambiar cuándo aparece.</p><div class="lineEntryBlock" hidden><span class="eyebrow">TIEMPO DE CADA PALABRA</span><div id="entryBars"></div></div>
  </section>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -285,7 +285,7 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
 'use strict';
 // ZOVVI · Viral Video Editor · Make It Viral. · BY ANDRES Q.
 // Local-first editor. Media stays on the device and persists in IndexedDB when the browser permits it.
-const PRODUCT=Object.freeze({name:'ZOVVI',version:'1.21',slogan:'Make It Viral.',storage:'zovvi-last-project',db:'zovvi-persistent-v1'});
+const PRODUCT=Object.freeze({name:'ZOVVI',version:'1.22',slogan:'Make It Viral.',storage:'zovvi-last-project',db:'zovvi-persistent-v1'});
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const deep=o=>JSON.parse(JSON.stringify(o));
@@ -408,7 +408,7 @@ function aspectDims(){const hmap={'9:16':[9,16],'4:5':[4,5],'1:1':[1,1],'16:9':[
 // Whisper cues retain source-file timestamps, then follow the AUDIO clip on the timeline.
 // Moving or trimming the audio clip updates the caption positions without guessing word lengths again.
 function syncLinkedCaptions(){
- const keep=[];
+ const keep=[],join=ws=>ws.map(w=>w.text).join(' ').replace(/\s+([,.!?;:])/g,'$1'),flat=x=>String(x||'').replace(/\s+/g,' ').trim();
  for(const cue of state.cues){
   const f=cue.follow;
   if(!f?.clipId){keep.push(cue);continue}
@@ -420,7 +420,10 @@ function syncLinkedCaptions(){
   if(!inRange.length)continue;
   cue.words=inRange.map(w=>({...w,start:clip.start+Math.max(w.sourceStart,clip.in)-clip.in,end:clip.start+Math.min(w.sourceEnd,clip.out)-clip.in}));
   cue.start=Math.min(...cue.words.map(w=>w.start));cue.end=Math.max(...cue.words.map(w=>w.end));
-  if(f.auto&&!f.textEdited)cue.text=cue.words.map(w=>w.text).join(' ').replace(/\s+([,.!?;:])/g,'$1');
+  // Si el texto ya no es el que generó la transcripción, lo corrigió una persona: no se reemplaza.
+  if(f.auto&&!f.textEdited&&(f.autoText===undefined?!flat(join(sourceWords)).includes(flat(cue.text)):cue.text!==f.autoText))f.textEdited=true;
+  if(f.auto&&!f.textEdited)cue.text=f.autoText=join(cue.words);
+  else{const own=flat(cue.text).split(' ');if(own.length===cue.words.length)cue.words=cue.words.map((w,i)=>({...w,text:own[i]}))}
   keep.push(cue);
  }
  state.cues=keep.sort((a,b)=>a.start-b.start);
@@ -889,11 +892,16 @@ function upTimeline(e){if(scrubbing&&e.pointerId===scrubbing.pointer){scrubbing=
  const what=d.kind==='cue'?'subtítulo':d.kind==='title'?'título':d.sourceTrack.startsWith('A')?'audio':'video';
  finishGesture(d,(d.handle==='move'?'desplazamiento de ':'recorte de ')+what);
  dragging=null;cancelAnimationFrame(dragEdgeRaf);dragEdgeRaf=0;lastDragEvent=null;try{$('timelineScroller').releasePointerCapture(e.pointerId)}catch(_){}refresh()}
-function renderCards(){const area=$('subtitleCards');area.replaceChildren();for(const c of state.cues){const card=document.createElement('div');card.className='cueCard'+(state.selection?.id===c.id?' active':'');card.tabIndex=0;card.innerHTML='<div class="cueTime"></div><div class="cueText"></div><button class="cueRemove iconOnly" title="Eliminar subtítulo" aria-label="Eliminar subtítulo"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>';card.querySelector('.cueTime').textContent=`${fmt(c.start)}–${fmt(c.end)} · ${(c.end-c.start).toFixed(2)}s`;card.querySelector('.cueText').textContent=c.text;card.onclick=()=>select('cue',c.id,true);card.ondblclick=()=>openCueModal(c.id);card.querySelector('.cueRemove').onclick=e=>{e.stopPropagation();select('cue',c.id);deleteSelected()};card.onkeydown=e=>{if(e.key==='Enter')openCueModal(c.id)};area.append(card)}renderEntries()}
-function renderEntries(){const area=$('entryBars');area.replaceChildren();const c=selectedCue();if(!c){area.innerHTML='<span class="muted tiny">Seleccioná un subtítulo para ver sus entradas.</span>';return}const ws=wordsOf(c),dur=Math.max(.1,c.end-c.start);for(const w of ws){const row=document.createElement('div');row.className='entryRow';const label=document.createElement('small');label.textContent=w.text;const rail=document.createElement('div');rail.className='entryRail';const bar=document.createElement('div');bar.className='entryBar';bar.style.left=Math.max(0,(w.start-c.start)/dur*100)+'%';bar.style.width=Math.max(1,(w.end-w.start)/dur*100)+'%';rail.append(bar);row.append(label,rail);rail.onclick=()=>setTime(w.start+.02);area.append(row)}}
+function renderCards(){renderEntries()}
+function renderEntries(){const area=$('entryBars');area.replaceChildren();const c=selectedCue();area.closest('.lineEntryBlock').hidden=!c;if(!c)return;const ws=wordsOf(c),dur=Math.max(.1,c.end-c.start);for(const w of ws){const row=document.createElement('div');row.className='entryRow';const label=document.createElement('small');label.textContent=w.text;const rail=document.createElement('div');rail.className='entryRail';const bar=document.createElement('div');bar.className='entryBar';bar.style.left=Math.max(0,(w.start-c.start)/dur*100)+'%';bar.style.width=Math.max(1,(w.end-w.start)/dur*100)+'%';rail.append(bar);row.append(label,rail);rail.onclick=()=>setTime(w.start+.02);area.append(row)}}
 function openCueModal(id){const i=state.cues.findIndex(c=>c.id===id);if(i<0)return;state.cueEditIndex=i;const c=state.cues[i];$('cueText').value=c.text;$('cueStart').value=c.start.toFixed(2);$('cueEnd').value=c.end.toFixed(2);$('cueModalHint').textContent='Enter agrega saltos de línea. La duración del subtítulo es editable.';$('cueModal').hidden=false;$('cueText').focus()}
+// Cambia solo el texto. Si la cantidad de palabras es la misma, cada una conserva su tiempo.
+function setCueText(c,text){
+ const w=wordsOf(c),own=String(text).replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+ c.words=own.length===w.length?w.map((x,i)=>({...x,text:own[i]})):[];c.text=text;if(c.follow?.auto)c.follow.textEdited=true;
+}
 function closeCueModal(){$('cueModal').hidden=true;state.cueEditIndex=-1}
-function saveCueModal(){const c=state.cues[state.cueEditIndex];if(!c)return;const start=Number($('cueStart').value),end=Number($('cueEnd').value),text=$('cueText').value.trim();if(!text||!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start)return $('cueModalHint').textContent='Ingresá un texto y tiempos válidos (el final debe ser mayor al inicio).';snapshot('edición de subtítulo');c.follow=null;c.start=start;c.end=end;c.text=text;c.words=[];state.cues.sort((a,b)=>a.start-b.start);closeCueModal();recalc();refresh();toast('Subtítulo actualizado.')}
+function saveCueModal(){const c=state.cues[state.cueEditIndex];if(!c)return;const start=Number($('cueStart').value),end=Number($('cueEnd').value),text=$('cueText').value.trim();if(!text||!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start)return $('cueModalHint').textContent='Ingresá un texto y tiempos válidos (el final debe ser mayor al inicio).';snapshot('edición de subtítulo');if(Math.abs(start-c.start)>.006||Math.abs(end-c.end)>.006){c.follow=null;c.start=start;c.end=end;c.words=[];c.text=text}else setCueText(c,text);state.cues.sort((a,b)=>a.start-b.start);closeCueModal();recalc();refresh();toast('Subtítulo actualizado.')}
 function renderInspector(){const box=$('inspectorBody'),cue=selectedCue(),clip=selectedClip(),title=selectedTitle();$('inspectorTitle').textContent=cue?'Subtítulo':clip?'Video / Audio':title?'Texto':'Propiedades';if(!cue&&!clip&&!title){box.innerHTML='<div class="emptyInspector">Seleccioná un subtítulo, texto o clip de video para editarlo.</div>';return}
  if(cue){const s=styleFor(cue);box.innerHTML=`<div class="titleNote">${escapeAttr(cue.text.slice(0,55))}</div>
  <div class="actions"><button class="quietBtn" id="insEdit">✎ Texto y tiempos</button><button class="quietBtn" id="insReset">↺ Estilo global</button></div><div class="inspectorSectionTitle">TIPOGRAFÍA</div>
@@ -1064,7 +1072,7 @@ function paintWordEditor(){const box=$('wordTimingList'),c=selectedCue();box.rep
 function saveWordTimings(){const c=selectedCue();if(!c)return;const words=wordsOf(c);const rows=$('wordTimingList').querySelectorAll('.wordTimingRow');const updated=words.map((w,i)=>{const vals=rows[i]?.querySelectorAll('input');return {...w,start:Number(vals?.[0]?.value),end:Number(vals?.[1]?.value)}});if(updated.some((w,i)=>!Number.isFinite(w.start)||!Number.isFinite(w.end)||w.end<=w.start||w.start<c.start-.001||w.end>c.end+.001||(i&&w.start<updated[i-1].start)))return toast('Hay tiempos inválidos o fuera del subtítulo. Revisalos.',true);snapshot('ajuste de palabras');c.words=updated;renderEntries();toast('Tiempos individuales guardados.');scheduleAutoSave()}
 // ---- Audio mix. Native codecs are used when the browser can decode them. ----
 const GOOGLE_FONTS=new Set(['Montserrat','Inter','DM Sans','Anton','Dancing Script','Yellowtail','Kaushan Script','Satisfy','Lobster Two','Great Vibes','Pacifico','Bebas Neue','Oswald','Poppins','Sora','Space Grotesk','Playfair Display','Lexend','Archivo Black','Barlow Condensed','Bangers','Rubik','Shadows Into Light','Jost','Inter Tight','Instrument Sans','Caveat','DM Serif Display','Outfit','League Spartan','Manrope','Fraunces']);
-async function ensureExportFonts(){const needed=new Set([state.style.font,state.style.font2,...state.cues.flatMap(c=>[c.style?.font,c.style?.font2]),...state.titles.map(t=>t.font)].filter(Boolean));const failed=[];for(const name of needed){try{await Promise.race([document.fonts.load(`700 48px "${String(name).replace(/"/g,'')}"`),new Promise((_,bad)=>setTimeout(()=>bad(Error('Tiempo agotado')),12000))]);if(GOOGLE_FONTS.has(name)&&![...document.fonts].some(f=>f.family.replace(/['"]/g,'').toLowerCase()===String(name).toLowerCase()&&f.status==='loaded'))failed.push(name)}catch(e){failed.push(name)}}await document.fonts.ready;if(failed.length&&!confirm('Fuentes no disponibles: '+failed.join(', ')+'. ¿Exportar usando las fuentes de reemplazo?'))throw Error('Exportación cancelada: faltan fuentes. Importalas o conectate a Internet.');paintPresets();}
+async function ensureExportFonts(){const needed=new Set([...(state.cues.length?[state.style.font,state.style.font2]:[]),...state.cues.flatMap(c=>[c.style?.font,c.style?.font2]),...state.titles.map(t=>t.font)].filter(Boolean));const failed=[];for(const name of needed){try{await Promise.race([document.fonts.load(`700 48px "${String(name).replace(/"/g,'')}"`),new Promise((_,bad)=>setTimeout(()=>bad(Error('Tiempo agotado')),12000))]);if(GOOGLE_FONTS.has(name)&&![...document.fonts].some(f=>f.family.replace(/['"]/g,'').toLowerCase()===String(name).toLowerCase()&&f.status==='loaded'))failed.push(name)}catch(e){failed.push(name)}}await document.fonts.ready;if(failed.length&&!confirm('Fuentes no disponibles: '+failed.join(', ')+'. ¿Exportar usando las fuentes de reemplazo?'))throw Error('Exportación cancelada: faltan fuentes. Importalas o conectate a Internet.');paintPresets();}
 async function audioMix(duration){if(matchMedia('(max-width:760px)').matches&&duration>180)throw Error('Proyecto demasiado largo para mezclar audio en memoria del celular');const rate=48000;let context;try{context=new OfflineAudioContext(2,Math.ceil(duration*rate),rate)}catch(e){throw Error('Audio demasiado largo para procesarlo localmente.')}let count=0;for(const clip of state.clips.filter(c=>c.track.startsWith('A')&&!c.muted&&c.volume>0)){const a=assetOf(clip);if(!a?.file)throw Error('Falta el archivo de audio '+clip.name);let buffer=waveBuffers.get(a.id);if(!buffer){try{if(a.file.size>180*1024*1024&&matchMedia('(max-width:760px)').matches)throw Error('Archivo muy grande para mezclar en un teléfono');buffer=await context.decodeAudioData(await a.file.arrayBuffer());if(a.file.size<75*1024*1024&&a.duration<180)waveBuffers.set(a.id,buffer)}catch(e){throw Error('No se puede decodificar el audio de '+a.name)}}let src=context.createBufferSource();src.buffer=buffer;let gain=context.createGain();gain.gain.value=clamp((clip.volume||0)/100,0,1.5);src.connect(gain);gain.connect(context.destination);const start=clamp(clip.start,0,duration),delta=start-clip.start,offset=clip.in+delta,usable=Math.min(clipDur(clip)-delta,buffer.duration-offset,duration-start);if(usable>0){try{const vol=clamp(clip.volume/100,0,1.5),fi=Math.min(Math.max(0,clip.fadeIn||0),usable/2),fo=Math.min(Math.max(0,clip.fadeOut||0),usable/2);gain.gain.setValueAtTime(vol,start);if(fi>0){gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(vol,start+fi)}if(fo>0){gain.gain.setValueAtTime(vol,start+usable-fo);gain.gain.linearRampToValueAtTime(0,start+usable)}src.start(start,offset,usable);count++}catch(e){throw Error('Error de mezcla en '+a.name+': '+e.message)}}}return count?context.startRendering():null}
 async function seekVideoTo(t){
  const needed=new Map();
@@ -1317,7 +1325,7 @@ function attachUi(){
  $('timelineScroller').addEventListener('pointerdown',downTimeline);$('timelineScroller').addEventListener('pointermove',moveTimeline);$('timelineScroller').addEventListener('pointerup',upTimeline);$('timelineScroller').addEventListener('pointercancel',upTimeline);
  // Timeline ruler scrubbing is handled by the stable timelineScroller pointer capture.
  $('unlinkBtn').onclick=toggleAudioLink;$('splitBtn').onclick=splitSelected;$('copyBtn').onclick=copyTimelineSelection;$('pasteBtn').onclick=pasteTimelineSelection;$('duplicateBtn').onclick=duplicateSelected;$('deleteBtn').onclick=deleteSelected;$('timelineMinus').onclick=()=>{state.px=clamp(state.px/1.25,16,280);renderTimeline()};$('timelinePlus').onclick=()=>{state.px=clamp(state.px*1.25,16,280);renderTimeline()};$('followPlayheadBtn').onclick=()=>{state.followPlayhead=!state.followPlayhead;$('followPlayheadBtn').classList.toggle('activeFollow',state.followPlayhead);$('followPlayheadBtn').setAttribute('aria-pressed',String(state.followPlayhead));toast(state.followPlayhead?'Seguimiento del cursor activado.':'Seguimiento del cursor desactivado.');if(state.followPlayhead)drawPlayhead()};$('mediaRecoveryBtn').onclick=()=>$('relinkFiles').click();
- $('addCueBtn').onclick=addCue;$('editCueBtn').onclick=()=>{const c=selectedCue();c?openCueModal(c.id):toast('Elegí una tarjeta de subtítulos.',true)};$('regroupBtn').onclick=regroupCues;$('saveWordsBtn').onclick=saveWordTimings;$('exportSrt2').onclick=exportSrt;
+ $('addCueBtn').onclick=addCue;$('editCueBtn').onclick=()=>{const c=selectedCue();c?openCueModal(c.id):toast('Elegí un subtítulo en la timeline.',true)};$('regroupBtn').onclick=regroupCues;$('saveWordsBtn').onclick=saveWordTimings;$('exportSrt2').onclick=exportSrt;
  $('cueClose').onclick=closeCueModal;$('cueCancel').onclick=closeCueModal;$('cueSave').onclick=saveCueModal;$('cueDelete').onclick=()=>{const c=state.cues[state.cueEditIndex];if(!c)return;state.selection={kind:'cue',id:c.id};deleteSelected();closeCueModal()};$('cueModal').addEventListener('pointerdown',e=>{if(e.target===$('cueModal'))closeCueModal()});
  $('transcribeBtn').onclick=transcribe;$('cancelAsr').onclick=()=>{asrCancel=true;$('asrStatus').textContent='Se cancelará después del paso actual.'};
  $('applyAllStyle').onclick=()=>{snapshot('estilo para todos los subtítulos');const c=selectedCue();state.style=deep(styleFor(c));state.cues.forEach(q=>q.style=null);refresh();toast('Preset aplicado a todos.')};$('saveStyleBtn').onclick=()=>{const c=selectedCue(),s=styleFor(c);download(PRODUCT.name+'_preset.json',new Blob([JSON.stringify({name:s.name||'Mi preset',style:s},null,2)],{type:'application/json'}))};$('customPresetFile').onchange=async e=>{try{let p=JSON.parse(await e.target.files[0].text());if(!p.style||!p.style.font)throw Error('Preset inválido');snapshot('importación de preset');state.style={...deep(PRESETS[0]),...sanitizeStyle(p.style)};state.preset='custom';state.cues.forEach(c=>c.style=null);refresh();toast('Preset importado.')}catch(err){toast(err.message,true)}e.target.value=''};
@@ -5010,37 +5018,62 @@ window.__zovviPairs=PAIRS;
 const SEEN='zovvi-assist-seen',LANG=[['spanish','Español'],['english','English'],['portuguese','Português'],['french','Français'],['auto','Detectar idioma']];
 const CORP=['corp-clean','corp-lower','corp-science','corp-editorial','ref-tarjeta','ref-serif'],VIRAL=['viral-impact','viral-wave','viral-blur','hormozi','ref-menta','ref-burbuja','ref-sticker'];
 const DEST=[{id:'reels',ico:'📱',name:'Reels · TikTok · Shorts',note:'Vertical 9:16',aspect:'9:16'},{id:'feed',ico:'🖼️',name:'Instagram · LinkedIn (feed)',note:'Vertical 4:5',aspect:'4:5'},{id:'sq',ico:'⬛',name:'Cuadrado',note:'1:1',aspect:'1:1'},{id:'yt',ico:'🖥️',name:'YouTube · Webinar',note:'Horizontal 16:9',aspect:'16:9'}];
-const STEPS=['Video','Subtítulos','Estilo','Revisar','Exportar'];
-let step=0,furthest=0,dest='reels',low=null,asrRun=false,timer=0;
+const STEPS=['Formato','Videos y fotos','Subtítulos','Estilo','Revisar','Exportar'],S={fmt:0,med:1,sub:2,sty:3,rev:4,exp:5};
+let noSubs=false,busy=false,step=0,furthest=0,dest='reels',low=null,asrRun=false,timer=0;
 const $$=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const root=$$('section','','');root.id='zAssist';root.hidden=true;root.setAttribute('role','dialog');root.setAttribute('aria-label','Asistente de edición');
-root.innerHTML='<div class="zaHead"><div class="zaDots" role="tablist"></div><span class="zaTools"><button class="zaMin" type="button" aria-label="Minimizar para ver el video" title="Minimizar para ver el video">⌄</button><button class="zaX" type="button" aria-label="Salir del asistente" title="Salir y seguir en modo avanzado">✕</button></span></div><div class="zaBody"></div><div class="zaFoot"><button class="quietBtn" id="zaBack" type="button">‹ Atrás</button><button class="primaryBtn" id="zaNext" type="button">Siguiente ›</button></div>';
+root.innerHTML='<div class="zaHead"><div class="zaDots" role="tablist"></div><span class="zaTools"><button class="zaMin" type="button" aria-label="Minimizar para ver el video" title="Minimizar para ver el video">⌄</button><button class="zaX" type="button" aria-label="Salir del asistente" title="Cerrar el asistente">✕</button></span></div><div class="zaBody"></div><div class="zaFoot"><button class="quietBtn" id="zaBack" type="button">‹ Atrás</button><button class="primaryBtn" id="zaNext" type="button">Siguiente ›</button></div>';
 document.body.append(root);
 const body=root.querySelector('.zaBody'),dots=root.querySelector('.zaDots'),back=$('zaBack'),next=$('zaNext');
 const minB=root.querySelector('.zaMin'),setMin=v=>{root.classList.toggle('min',!!v);minB.textContent=v?'⌃':'⌄';minB.title=v?'Mostrar las opciones':'Minimizar para ver el video';minB.setAttribute('aria-label',minB.title)};minB.onclick=()=>setMin(!root.classList.contains('min'));
 const hasVideo=()=>state.clips.length>0,hasCues=()=>state.cues.length>0;
-const ready=()=>[hasVideo(),hasCues(),hasCues(),hasCues(),true][step];
+const ready=()=>[true,hasVideo()&&!busy,hasCues(),hasCues(),hasCues(),true][step],skipped=i=>noSubs&&!hasCues()&&(i===S.sty||i===S.rev);
 const dur=()=>Math.max(...state.clips.map(c=>c.start+clipDur(c)),0);
-function open(n){root.hidden=false;try{localStorage.setItem(SEEN,'1')}catch(e){}go(typeof n==='number'?n:(hasVideo()?(hasCues()?2:1):0));clearInterval(timer);timer=setInterval(tick,600)}
+function open(n){const cur=DEST.find(d=>d.aspect===$('aspect').value);if(cur&&DEST.find(d=>d.id===dest).aspect!==cur.aspect)dest=cur.id;if(!hasVideo()){noSubs=false;furthest=0}$('toolPanel').classList.remove('open');root.hidden=false;try{localStorage.setItem(SEEN,'1')}catch(e){}go(typeof n==='number'?n:(hasVideo()?(hasCues()?S.sty:S.sub):S.fmt));clearInterval(timer);timer=setInterval(tick,600)}
 function close(){root.hidden=true;clearInterval(timer)}
 function go(n){setMin(false);step=Math.max(0,Math.min(STEPS.length-1,n));furthest=Math.max(furthest,step);render()}
 function tick(){if(root.hidden)return;next.disabled=!ready()||asrRun;back.disabled=step===0;
  const live=body.querySelector('[data-live]');if(live){const k=live.dataset.live;if(k==='video'&&hasVideo()&&!live.dataset.ok){render()}
+  if(k==='srt'&&hasCues())render();
   if(k==='asr'){const st=$('asrStatus').textContent,w=$('asrProgress')?.style.width||'0%';live.querySelector('.zaMsg').textContent=st;live.querySelector('.zaBar>i').style.width=w;if(!asrRun&&hasCues()&&!live.dataset.ok)render()}}}
 function render(){
- dots.replaceChildren();STEPS.forEach((n,i)=>{const d=$$('button','zaDot'+(i===step?' on':'')+(i<=furthest?' ok':''),String(i+1));d.type='button';d.title=n;d.setAttribute('aria-label','Paso '+(i+1)+': '+n);d.disabled=i>furthest;d.onclick=()=>go(i);dots.append(d)});
- const t=$$('div','zaTitle',(step+1)+'. '+['Elegí tu video','Generá los subtítulos','Elegí un estilo','Revisá el texto','Exportá tu video'][step]);
- body.replaceChildren(t);[v0,v1,v2,v3,v4][step]();
+ dots.replaceChildren();STEPS.forEach((n,i)=>{const d=$$('button','zaDot'+(i===step?' on':'')+(i<=furthest?' ok':''),String(i+1));d.type='button';d.title=n;d.setAttribute('aria-label','Paso '+(i+1)+': '+n);d.disabled=i>furthest||skipped(i);d.onclick=()=>go(i);dots.append(d)});
+ const t=$$('div','zaTitle',(step+1)+'. '+['¿Dónde lo vas a publicar?','Elegí tus videos y fotos','Poné los subtítulos','Elegí un estilo','Revisá el texto','Guardá tu video'][step]);
+ body.replaceChildren(t);[vf,v0,v1,v2,v3,v4][step]();
  back.disabled=step===0;next.textContent=step===STEPS.length-1?'Listo':'Siguiente ›';next.disabled=!ready()||asrRun}
 const note=(x)=>$$('p','zaNote',x),big=(x,f,cls)=>{const b=$$('button','zaBig'+(cls?' '+cls:''),x);b.type='button';b.onclick=f;return b};
-// 1 · video
-function v0(){const live=$$('div','zaBox');live.dataset.live='video';
- if(hasVideo()){live.dataset.ok='1';live.append($$('div','zaOk','✓ Video cargado · '+dur().toFixed(1)+' s'),note('Podés cambiarlo importando otro, o seguir al próximo paso.'))}
- else live.append(note('Elegí un video de tu dispositivo. Se procesa acá mismo, sin subirlo a ningún servidor.'));
- live.append(big(hasVideo()?'🎬 Cambiar o sumar otro video':'🎬 Elegir video',()=>$('videoFiles').click()));
- if(!hasVideo())live.append(big('▶ Probar con una demo',()=>{showDemo();render()},'sec'));body.append(live)}
-// 2 · subtítulos
+// 1 · formato
+const setSel=(id,v)=>{const e=$(id);if(e.value===v)return;e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};
+function vf(){const g=$$('div','zaDest');
+ for(const o of DEST){const b=$$('button','zaDestBtn'+(dest===o.id?' on':''));b.type='button';b.setAttribute('aria-pressed',String(dest===o.id));b.innerHTML='<span class="zaIco"></span><b></b><small></small>';b.querySelector('.zaIco').textContent=o.ico;b.querySelector('b').textContent=o.name;b.querySelector('small').textContent=o.note;b.onclick=()=>{dest=o.id;setSel('aspect',o.aspect);render()};g.append(b)}
+ body.append(g,note('Así vas a ver el video desde el principio como va a quedar. Lo podés cambiar cuando quieras.'))}
+// 2 · videos y fotos
+const pick=document.createElement('input');pick.type='file';pick.multiple=true;pick.accept='video/*,image/*';pick.hidden=true;pick.id='zaFiles';document.body.append(pick);
+const isImg=f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name);
+const mainClips=()=>state.clips.filter(c=>c.track==='V1').sort((a,b)=>a.start-b.start);
+const PHOTO=3;
+pick.onchange=async()=>{const files=[...pick.files];pick.value='';if(!files.length)return;busy=true;render();
+ try{for(const f of files){
+  if(!isImg(f)){await addMedia([f],'video');continue}
+  try{const a=await installAsset(f,'image');snapshot('importación de foto');const end=Math.max(0,...state.clips.filter(c=>c.track==='V1').map(totalClipEnd)),c=makeClip(a,'V1',end);c.out=PHOTO;state.clips.push(c);state.selection={kind:'clip',id:c.id};recalc();refresh();scheduleAutoSave()}
+  catch(e){toast(f.name+': '+(e.message||e),true)}}}
+ finally{busy=false;render()}};
+// Reordena los clips de la pista principal uno detrás del otro; el sonido vinculado acompaña.
+function arrange(list){let t=Math.min(...mainClips().map(c=>c.start),0);for(const c of list){const l=state.clips.find(x=>x.id===c.linked),d=t-c.start;c.start=t;if(l)l.start=Math.max(0,l.start+d);t+=clipDur(c)}recalc();refresh();setTime(Math.min(state.t,state.duration))}
+function v0(){const live=$$('div','zaBox'),list=mainClips();
+ if(hasVideo())live.append($$('div','zaOk','✓ '+(list.length===1?'1 elemento':list.length+' elementos')+' · '+dur().toFixed(1)+' s'));
+ else live.append(note('Se procesan en tu dispositivo: no se suben a ningún servidor.'));
+ if(list.length){const g=$$('div','zaClips');list.forEach((c,i)=>{const r=$$('div','zaClip'),mk=(t,l,f,off)=>{const b=$$('button','',t);b.type='button';b.title=l;b.setAttribute('aria-label',l+': '+c.name);b.disabled=!!off;b.onclick=f;return b};
+   const mv=d=>()=>{snapshot('orden de clips');const l=mainClips();[l[i],l[i+d]]=[l[i+d],l[i]];arrange(l);render()};
+   r.append($$('span','',(assetOf(c)?.kind==='image'?'🖼 ':'🎬 ')+c.name+' · '+clipDur(c).toFixed(1)+' s'));
+   if(list.length>1)r.append(mk('↑','Mover antes',mv(-1),i===0),mk('↓','Mover después',mv(1),i===list.length-1));
+   r.append(mk('✕','Quitar',()=>{snapshot('eliminación');const l=mainClips().filter(x=>x!==c);state.clips=state.clips.filter(x=>x!==c&&x.id!==c.linked);state.selection=null;if(l.length)arrange(l);else{recalc();refresh()}render()}));g.append(r)});live.append(g)}
+ const b=big(busy?'Cargando…':hasVideo()?'＋ Sumar videos o fotos':'🎬 Elegir videos y fotos',()=>pick.click());b.disabled=busy;live.append(b);
+ if(!hasVideo()&&!busy)live.append(big('▶ Probar con una demo',()=>{showDemo();go(S.sty)},'sec'));body.append(live)}
+// 3 · subtítulos
 function v1(){const live=$$('div','zaBox');live.dataset.live='asr';
+ const skip=()=>{noSubs=true;furthest=S.exp;go(S.exp)};
+ if(!hasCues()&&!asrRun&&!state.clips.some(c=>c.track.startsWith('A')&&!c.muted)){live.dataset.live='';live.append(note('Lo que elegiste no tiene sonido, así que no hay voz para transcribir.'),big('Seguir sin subtítulos ›',skip),big('📄 Ya tengo un archivo SRT',()=>$('srtFile2').click(),'sec'));live.dataset.live='srt';body.append(live);return}
  const sel=$$('select','zaSel');LANG.forEach(([v,n])=>{const o=$$('option','',n);o.value=v;sel.append(o)});sel.value=$('asrLang').value;sel.onchange=()=>{$('asrLang').value=sel.value};
  const lab=$$('label','zaLab','¿En qué idioma se habla en el video?');lab.append(sel);live.append(lab);
  if(hasCues()&&!asrRun){live.dataset.ok='1';live.append($$('div','zaOk','✓ '+state.cues.length+' subtítulos listos'))}
@@ -5048,8 +5081,9 @@ function v1(){const live=$$('div','zaBox');live.dataset.live='asr';
  const g=big(hasCues()?'✨ Generar de nuevo':'✨ Generar subtítulos automáticamente',async()=>{if(asrRun)return;if(hasCues()&&!confirm('Esto reemplaza los subtítulos actuales. ¿Continuar?'))return;asrRun=true;render();try{await transcribe()}catch(e){console.error(e)}asrRun=false;render()});
  g.disabled=asrRun;live.append(g);
  if(asrRun)live.append(big('Cancelar',()=>$('cancelAsr').click(),'sec'));
+ if(!hasCues()&&!asrRun)live.append(big('Seguir sin subtítulos ›',skip,'sec'));
  live.append(big('📄 Ya tengo un archivo SRT',()=>$('srtFile2').click(),'sec'),note('La primera vez se descarga el modelo de voz (necesita internet). Después queda guardado.'));body.append(live)}
-// 3 · estilo
+// 4 · estilo
 function applyPre(pre){snapshot('estilo (asistente)');state.style=deep(pre);state.cues.forEach(c=>c.style=null);state.preset=pre.id;refresh();draw();paintTiles();if(matchMedia('(max-width:760px)').matches){setMin(true);toast('Estilo aplicado. Tocá ⌃ para elegir otro.')}}
 function tiles(title,ids){const box=$$('div','zaBox');box.append($$('div','zaSub',title));const g=$$('div','zaGrid');
  for(const id of ids){const pre=PRESETS.find(p=>p.id===id);if(!pre)continue;const b=$$('button','zaTile');b.type='button';b.dataset.id=id;const cv=document.createElement('canvas');cv.width=270;cv.height=340;try{drawPresetThumb(cv,pre)}catch(e){}b.append(cv,$$('small','',pre.name));b.onclick=()=>applyPre(pre);g.append(b)}
@@ -5059,7 +5093,7 @@ function v2(){body.append(note('Tocá un estilo y mirá cómo queda en tu video.
  body.append(big('🎲 Sorprendeme',()=>applyPre(PRESETS[Math.floor(Math.random()*PRESETS.length)]),'sec'));
  const kits=window.__zovviKits?.get()||[];if(kits.length){const box=$$('div','zaBox');box.append($$('div','zaSub','Mis estilos'));const row=$$('div','zaChips');for(const k of kits){const c=$$('button','zaChip',k.name);c.type='button';c.onclick=()=>{snapshot('kit de marca (asistente)');state.style={...deep(state.style),...sanitizeStyle(k.style)};state.cues.forEach(q=>q.style=null);state.preset=null;refresh();draw();toast('Kit "'+k.name+'" aplicado.')};row.append(c)}box.append(row);body.append(box)}
  paintTiles()}
-// 4 · revisar
+// 5 · revisar
 function flags(c){const f=[],d=Math.max(.01,c.end-c.start),n=(c.text||'').replace(/\s+/g,' ').trim().length;if(!n)f.push('Vacío');if(n/d>20)f.push('Se lee muy rápido');if(n>84)f.push('Muy largo');if(d<.4)f.push('Muy corto');return f}
 function v3(){const marked=state.cues.filter(c=>flags(c).length).length;
  const top=$$('div','zaBox');top.append($$('div',marked?'zaWarn':'zaOk',marked?'⚠ '+marked+' de '+state.cues.length+' subtítulos para revisar':'✓ '+state.cues.length+' subtítulos, sin avisos'));
@@ -5071,22 +5105,23 @@ function v3(){const marked=state.cues.filter(c=>flags(c).length).length;
   const sp=$$('button','zaPlay','✂');sp.type='button';sp.title='Dividir en el lugar donde está el cursor de escritura';const grp=$$('span','','');grp.append(sp,pl);meta.append(grp);
   const ta=document.createElement('textarea');ta.rows=2;ta.value=c.text||'';let edited=false;const mark=()=>{ta._pos=ta.selectionStart};['click','keyup','focus','select'].forEach(ev=>ta.addEventListener(ev,mark));
   sp.onclick=()=>{if(ta._pos==null)return toast('Tocá dentro del texto donde querés dividir y después tocá ✂.',true);if(window.__zovviSplit.atCaret(c,ta._pos))render()};
-  ta.oninput=()=>{if(!edited){snapshot('edición de texto (asistente)');edited=true}const v=ta.value.trim();c.text=v;c.words=estimatedWords(v,c.start,c.end);recalc();draw();scheduleAutoSave()};
+  ta.oninput=()=>{if(!edited){snapshot('edición de texto (asistente)');edited=true}const v=ta.value.trim();setCueText(c,v);recalc();draw();scheduleAutoSave()};
   r.append(meta,ta);if(f.length)r.append($$('div','zaFlag',f.join(' · ')));list.append(r)}
   if(!list.children.length)list.append(note('No hay subtítulos marcados. ¡Todo bien!'))};
  cb.onchange=draw1;draw1()}
-// 5 · exportar
+// 6 · exportar
 function v4(){const d=dur(),small=matchMedia('(max-width:760px)').matches;if(low===null)low=small&&d>45;
- body.append(note('¿Dónde vas a publicarlo?'));const g=$$('div','zaDest');
- for(const o of DEST){const b=$$('button','zaDestBtn'+(dest===o.id?' on':''));b.type='button';b.innerHTML='<span class="zaIco"></span><b></b><small></small>';b.querySelector('.zaIco').textContent=o.ico;b.querySelector('b').textContent=o.name;b.querySelector('small').textContent=o.note;b.onclick=()=>{dest=o.id;render()};g.append(b)}body.append(g);
- const lab=$$('label','zaCheck');const cb=document.createElement('input');cb.type='checkbox';cb.checked=low;cb.onchange=()=>{low=cb.checked};lab.append(cb,' Calidad 720 px (más rápido, recomendado en celular)');body.append(lab);
- body.append(big('⬇ Crear video MP4',()=>{const o=DEST.find(x=>x.id===dest),set=(id,v)=>{const e=$(id);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};set('aspect',o.aspect);set('resolution',low?'720':'1080');set('fps','30');openExport();beginExport('mp4')}),
-  big('📄 Descargar solo los subtítulos (SRT)',()=>exportSrt(),'sec'),note('El video se crea en tu dispositivo y puede tardar. No cierres la pestaña mientras se procesa.'))}
-root.querySelector('.zaX').onclick=close;back.onclick=()=>go(step-1);next.onclick=()=>{if(step===STEPS.length-1)close();else if(ready())go(step+1)};
+ const o=DEST.find(x=>x.id===dest),box=$$('div','zaBox zaSum');
+ for(const [k,v] of [['Duración',fmt(d)+' min'],['Formato',o.name+' · '+o.note],['Calidad',(low?'720':'1080')+' px'],['Subtítulos',hasCues()?String(state.cues.length):'Sin subtítulos']])box.append($$('b','',k),$$('span','',v));
+ body.append(box);
+ const lab=$$('label','zaCheck');const cb=document.createElement('input');cb.type='checkbox';cb.checked=low;cb.onchange=()=>{low=cb.checked;render()};lab.append(cb,' Calidad 720 px (más rápido, recomendado en celular)');body.append(lab);
+ body.append(big('⬇ Crear video MP4',()=>{if(!hasVideo())return toast('Primero elegí un video o una foto.',true);setSel('aspect',o.aspect);setSel('resolution',low?'720':'1080');setSel('fps','30');openExport();beginExport('mp4')}),
+  hasCues()?big('📄 Descargar solo los subtítulos (SRT)',()=>exportSrt(),'sec'):'',note('El video se crea en tu dispositivo y puede tardar. No cierres la pestaña mientras se procesa.'))}
+root.querySelector('.zaX').onclick=close;back.onclick=()=>go(step===S.exp&&skipped(S.rev)?S.sub:step-1);next.onclick=()=>{if(step===STEPS.length-1)close();else if(ready())go(step+1)};
 const bar=document.createElement('button');bar.type='button';bar.id='assistBtn';bar.className='ghostBtn';bar.title='Modo asistente: paso a paso';bar.innerHTML='✨<span class="assistTxt"> Asistente</span>';bar.onclick=()=>open();
 document.querySelector('.topActions').prepend(bar);
-const eb=$$('button','',''),ea=document.querySelector('.emptyActions');eb.type='button';eb.id='emptyAssist';eb.textContent='✨ Empezar con el asistente';eb.onclick=()=>open(0);ea?.prepend(eb);
-window.__zovviAssist={open,close,go,state:()=>({step,dest,low})};
+const eb=$$('button','',''),ea=document.querySelector('.emptyActions');eb.type='button';eb.id='emptyAssist';eb.textContent='✨ Crear video paso a paso';eb.onclick=()=>open(0);ea?.prepend(eb);
+window.__zovviAssist={steps:S,open,close,go,state:()=>({step,dest,low})};
 setTimeout(()=>{let seen=false;try{seen=!!localStorage.getItem(SEEN)}catch(e){}if(!seen&&!state.clips.length&&!state.cues.length)open(0)},1800);
 })();
 
@@ -5678,5 +5713,141 @@ $('proxyClear').onclick=async()=>{
 window.__zovviV121={askNewProject,get busy(){return running?.name||null},want,build};
 })();
 </script>
+<style id="zovvi-v122-style">
+/* ZOVVI v1.22 · modo simple y edición directa */
+body.zSimple .zAdv{display:none!important}
+.zMore{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;min-height:38px;background:#1a2330;border:1px dashed #4a6076;border-radius:9px;color:#bfe9df;font-weight:700;font-size:12px}
+.zMore:hover,.zMore:focus-visible{border-color:var(--mint)}
+.railNav .zModeBtn{margin-top:auto;color:#9af5df;position:sticky;bottom:-8px;background:#151b25;border-top:1px solid #2b3442;border-radius:0;z-index:2}
+body.zSimple .timelineScroller{min-height:0;flex:none}
+body.zSimple .trackName{font-size:10px;letter-spacing:0}
+#tlHint{margin:7px 2px 0;font-size:11px;color:var(--muted)}
+#tlHint[hidden]{display:none}
+#zEdit{position:fixed;z-index:240;width:min(360px,calc(100vw - 20px));padding:10px;background:#18202c;border:1px solid var(--mint);border-radius:12px;box-shadow:0 14px 40px #000c}
+#zEdit[hidden]{display:none}
+#zEdit textarea{width:100%;min-height:62px;resize:vertical;font-size:16px;line-height:1.35;padding:9px 10px;border-radius:8px}
+#zEdit .zeRow{display:flex;align-items:center;gap:6px;margin-top:8px}
+#zEdit .zeRow button{min-height:36px;padding:0 11px;border-radius:8px;border:1px solid #3d4d60;background:#222d3b;font-weight:700;font-size:12px}
+#zEdit .zeRow .zeOk{margin-left:auto;background:var(--mint);border-color:var(--mint);color:#0b2825}
+#zEdit .zeRow button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+@media(max-width:760px){#zEdit{left:10px!important;right:10px;top:62px!important;width:auto}#zEdit .zeRow button{min-height:42px}}
+.zaClips{display:grid;gap:6px}
+.zaClip{display:flex;align-items:center;gap:8px;padding:7px 9px;background:#10161f;border:1px solid #2f3b4b;border-radius:9px;font-size:12px}
+.zaClip span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zaClip button{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid #3d4d60;background:#222d3b;font-weight:800}
+.zaSum{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12.5px}
+.zaSum b{color:#9fb0c3;font-weight:600}
+</style>
+<script id="zovvi-v122">
+/* ZOVVI v1.22 */
+(()=>{'use strict';
+/* ---------- 1) Modo simple / más opciones ---------- */
+const KEY='zovvi-mode',isSimple=()=>document.body.classList.contains('zSimple');
+let mode='simple';try{mode=localStorage.getItem(KEY)||'simple'}catch(e){}
+document.body.classList.toggle('zSimple',mode!=='full');
+const adv=el=>{if(el)el.classList.add('zAdv')},field=id=>$(id)?.closest('.field')||$(id)?.closest('label')||$(id);
+// Partes fijas de la pantalla que solo se ven con "Más opciones".
+['copyBtn','pasteBtn','duplicateBtn','unlinkBtn','followPlayheadBtn','editCueBtn','regroupBtn','customPresetFile','saveStyleBtn','fontFiles','asrModel','wordsPerCue','fps','previewQuality','snapToggle','proxyMode','zovviQAToggle','restoreDraftBtn','trScope','trApply'].forEach(id=>adv(field(id)));
+adv($('proxyClear'));adv($('proxyClear')?.previousElementSibling);
+adv($('kitBox'));adv(document.querySelector('.viewerSizeTools'));adv(document.querySelector('.zoomControl'));adv(document.querySelector('.lineEntryBlock'));
+adv(document.querySelector('[data-capsect="sync"]'));
+document.querySelectorAll('.viewerFoot .desktopOnly').forEach(adv);
+document.querySelectorAll('.navItem[data-tab="video"],.mobileNav [data-mobile="video"],[data-export="webm"],[data-export="png"],[data-export="folder"]').forEach(adv);
+const SIMPLE_FIELDS={cprop:['font','size','color','active','y','cardColor','uppercase'],clip:['volume','scale','muted'],title:['text','start','duration','font','size','color','y']};
+function tagInspector(){
+ const box=$('inspectorBody');if(!box||!(selectedCue()||selectedClip()||selectedTitle()))return;
+ for(const [k,keep] of Object.entries(SIMPLE_FIELDS))box.querySelectorAll('[data-'+k+']').forEach(i=>{if(!keep.includes(i.dataset[k]))adv(i.closest('.field')||i.closest('label'))});
+ adv(box.querySelector('.audioControlBox'));adv($('insReset'));adv($('adjLock')?.closest('label'));
+ box.querySelectorAll('.controlHint').forEach(adv);
+ box.querySelectorAll('.fieldRow').forEach(r=>{if([...r.children].every(c=>c.classList.contains('zAdv')))adv(r)});
+ // Un título de sección sin controles simples debajo también se oculta.
+ const hidden=e=>e.classList.contains('zAdv');
+ box.querySelectorAll('.inspectorSectionTitle').forEach(t=>{let n=t.nextElementSibling,any=false;while(n&&!n.classList.contains('inspectorSectionTitle')&&n.id!=='adjBox'){if(!hidden(n))any=true;n=n.nextElementSibling}if(!any)adv(t)});
+ const b=document.createElement('button');b.type='button';b.className='zMore';b.textContent=isSimple()?'⊕ Más opciones':'⊖ Volver al modo simple';b.onclick=()=>setMode(isSimple()?'full':'simple');box.append(b);
+}
+const _ri=renderInspector;
+renderInspector=function(){const r=_ri.apply(this,arguments);try{tagInspector()}catch(e){console.warn('[ZOVVI v1.22] inspector',e)}return r};
+let inSet=null;const rail=document.createElement('button');rail.type='button';rail.className='navItem zModeBtn';$('railNav').append(rail);
+const mob=document.createElement('button');mob.type='button';mob.className='zModeBtn';$('mobileNav').append(mob);
+rail.onclick=mob.onclick=()=>setMode(isSimple()?'full':'simple');
+function paintMode(){
+ const s=isSimple();if(inSet)inSet.textContent=s?'⊕ Más opciones: mostrar todas las herramientas':'⊖ Volver al modo simple';rail.innerHTML='<span class="navIcon">'+(s?'⊕':'⊖')+'</span>'+(s?'Más opciones':'Modo simple');
+ mob.innerHTML=(s?'⊕':'⊖')+'<span>'+(s?'Más opciones':'Modo simple')+'</span>';
+ rail.title=mob.title=s?'Mostrar todas las herramientas':'Mostrar solo lo esencial';
+}
+function setMode(m){
+ document.body.classList.toggle('zSimple',m!=='full');try{localStorage.setItem(KEY,m)}catch(e){}
+ paintMode();
+ if(m!=='full'){if(state.activeTool==='video'){const open=$('toolPanel').classList.contains('open');openTool('media');$('toolPanel').classList.toggle('open',open)}if(document.querySelector('[data-capsect="sync"]')?.classList.contains('segActive'))setCapSection('generate')}
+ renderTimeline();renderInspector();resizeStage();draw();
+ toast(m==='full'?'Se muestran todas las herramientas.':'Modo simple: quedó a la vista lo esencial. No se cambió nada de tu video.');
+}
+
+/* ---------- 2) Pistas con nombres claros; en modo simple no se dibujan las vacías ---------- */
+const NAMES={TXT:'Textos',SUB:'Subtítulos',V2:'Encima',V1:'Video',A1:'Sonido',A2:'Música'};
+const _rt=renderTimeline;
+renderTimeline=function(){
+ const r=_rt.apply(this,arguments);
+ for(const row of $('trackRows').children){const l=row.dataset.track,n=row.querySelector('.trackName');
+  if(isSimple()){n.textContent=NAMES[l]||l;if(!['V1','A1','SUB'].includes(l)&&!row.querySelector('.clip'))row.style.display='none'}
+  n.title=NAMES[l]||l}
+ $('tlHint').hidden=!(state.cues.length||state.titles.length);
+ return r};
+
+/* ---------- 3) Doble clic (o doble toque) en la timeline para editar el texto ---------- */
+const ed=document.createElement('div');ed.id='zEdit';ed.hidden=true;ed.setAttribute('role','dialog');ed.setAttribute('aria-label','Editar texto');
+ed.innerHTML='<textarea rows="2" aria-label="Texto"></textarea><div class="zeRow"><button type="button" class="zePrev" title="Anterior" aria-label="Anterior">‹</button><button type="button" class="zeNext" title="Siguiente" aria-label="Siguiente">›</button><button type="button" class="zeTime">Tiempos</button><button type="button" class="zeOk">Listo</button></div>';
+document.body.append(ed);
+const ta=ed.querySelector('textarea');let cur=null;
+const objOf=()=>cur&&(cur.kind==='cue'?state.cues:state.titles).find(x=>x.id===cur.id);
+const listOf=k=>[...(k==='cue'?state.cues:state.titles)].sort((a,b)=>a.start-b.start);
+function place(){
+ const el=[...$('trackRows').querySelectorAll('.clip')].find(n=>n.dataset.id===cur?.id&&n.dataset.kind===cur.kind);
+ const sc=$('timelineScroller').getBoundingClientRect(),r=el?.getBoundingClientRect()||sc,h=ed.offsetHeight,w=ed.offsetWidth;
+ ed.style.left=clamp(clamp(r.left,sc.left,sc.right-60),10,innerWidth-w-10)+'px';ed.style.top=Math.max(64,r.top-h-8)+'px';
+}
+function openEdit(kind,id){
+ commit();const o=(kind==='cue'?state.cues:state.titles).find(x=>x.id===id);if(!o||state.exporting)return;
+ if(state.playing)play(false);
+ cur={kind,id,orig:o.text,origWords:o.words,snap:null};state.selection={kind,id};
+ const len=kind==='cue'?o.end-o.start:o.duration;setTime(o.start+Math.min(.4,len/2));refresh();
+ const sc=$('timelineScroller'),x=76+o.start*state.px;if(x<sc.scrollLeft+80||x>sc.scrollLeft+sc.clientWidth-60)sc.scrollLeft=Math.max(0,x-140);
+ const all=listOf(kind),i=all.findIndex(x=>x.id===id);ed.querySelector('.zePrev').disabled=i<=0;ed.querySelector('.zeNext').disabled=i>=all.length-1;
+ ed.querySelector('.zeTime').hidden=kind!=='cue';ta.value=o.text;ed.hidden=false;place();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+}
+ta.oninput=()=>{const o=objOf();if(!o)return;if(!cur.snap)cur.snap=projectSnap();if(cur.kind==='cue')setCueText(o,ta.value);else o.text=ta.value;draw();const b=[...$('trackRows').querySelectorAll('.clip.selected .clipTitle')][0];if(b)b.textContent=ta.value};
+function restore(o){o.text=cur.orig;if(cur.kind==='cue'){o.words=cur.origWords;if(cur.snap){const old=cur.snap.cues.find(x=>x.id===o.id);if(old)o.follow=old.follow}}}
+function commit(){
+ if(!cur){ed.hidden=true;return}
+ const o=objOf(),c=cur;
+ if(o&&c.snap){
+  if(!ta.value.trim()){restore(o);toast('El texto no puede quedar vacío. Para borrarlo, usá el botón Eliminar.',true)}
+  else if(o.text!==c.orig){if(c.kind==='cue')setCueText(o,ta.value.trim());else o.text=ta.value.trim();snapshot(c.kind==='cue'?'edición de subtítulo':'edición de texto',c.snap)}
+ }
+ cur=null;ed.hidden=true;recalc();refresh();draw();
+}
+function cancel(){const o=objOf();if(o&&cur.snap)restore(o);cur=null;ed.hidden=true;recalc();refresh();draw()}
+function hop(d){const all=listOf(cur.kind),n=all[all.findIndex(x=>x.id===cur.id)+d];if(n)openEdit(cur.kind,n.id)}
+ed.querySelector('.zePrev').onclick=()=>hop(-1);ed.querySelector('.zeNext').onclick=()=>hop(1);ed.querySelector('.zeOk').onclick=commit;
+ed.querySelector('.zeTime').onclick=()=>{const id=cur.id;commit();openCueModal(id)};
+ed.addEventListener('keydown',e=>{e.stopPropagation();if(e.isComposing)return;if(e.key==='Escape'){e.preventDefault();cancel()}else if(e.key==='Enter'&&!e.shiftKey&&e.target===ta){e.preventDefault();commit()}});
+document.addEventListener('pointerdown',e=>{if(cur&&!ed.contains(e.target))commit()},true);
+window.addEventListener('resize',()=>{if(cur)place()});
+// La timeline se redibuja en cada clic, así que el doble clic se detecta a mano. Sirve igual para el dedo.
+let tap=null,last=null;const sc=$('timelineScroller');
+sc.addEventListener('pointerdown',e=>{const b=e.target.closest?.('.clip');tap=b&&e.button===0?{id:b.dataset.id,kind:b.dataset.kind,x:e.clientX,y:e.clientY}:null},true);
+sc.addEventListener('pointerup',e=>{
+ if(!tap||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>8){last=null;return}
+ const t=performance.now();
+ if(last&&last.id===tap.id&&t-last.t<450&&tap.kind!=='clip'){const k=tap;last=null;setTimeout(()=>openEdit(k.kind,k.id),0)}else last={id:tap.id,t};
+});
+// El Inspector y la pestaña Editar abren el mismo editor.
+$('editCueBtn').onclick=()=>{const c=selectedCue();c?openEdit('cue',c.id):toast('Elegí un subtítulo en la timeline.',true)};
+inSet=document.createElement('button');inSet.type='button';inSet.className='zMore';inSet.style.margin='0 0 14px';inSet.onclick=rail.onclick;document.querySelector('.toolTab[data-content="settings"]').prepend(inSet);
+paintMode();renderTimeline();renderInspector();
+window.__zovviV122={setMode,isSimple,openEdit,commit};
+})();
+</script>
+
 
 </body></html>
