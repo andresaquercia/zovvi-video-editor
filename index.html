@@ -5,7 +5,7 @@
  <meta name="theme-color" content="#0d0f14"><meta name="description" content="ZOVVI · Viral Video Editor · Make It Viral. BY ANDRES Q.">
  <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>ZOVVI — Viral Video Editor · By Andres Q. · v1.19</title>
+<title>ZOVVI — Viral Video Editor · By Andres Q. · v1.20</title>
  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Jost:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&family=Instrument+Sans:wght@500;600;700&family=Caveat:wght@600;700&family=DM+Serif+Display&family=Outfit:wght@500;600;700;800&family=League+Spartan:wght@500;700;800&family=Manrope:wght@500;600;700;800&family=Fraunces:wght@600;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Baloo+2:wght@600;700;800&family=Source+Serif+4:wght@500;600;700;800&display=swap">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -188,7 +188,7 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
 
 <div class="app">
 <header class="topbar">
- <div class="brandWrap"><div class="logo" aria-label="ZOVVI">ZO<span>VV</span>I<i></i></div><div class="brandText"><b>Viral Video Editor</b><small>Make It Viral. <span id="brandVersion">BY ANDRES Q. · v1.19</span></small></div></div>
+ <div class="brandWrap"><div class="logo" aria-label="ZOVVI">ZO<span>VV</span>I<i></i></div><div class="brandText"><b>Viral Video Editor</b><small>Make It Viral. <span id="brandVersion">BY ANDRES Q. · v1.20</span></small></div></div>
  <div class="projectWrap"><input id="projectName" aria-label="Nombre del proyecto" value="Mi proyecto viral" maxlength="80"><span class="saved" id="saveIndicator">Proyecto local</span></div>
  <div class="topActions"><button class="ghostBtn toolHelp" id="undoBtn" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="ghostBtn toolHelp" id="redoBtn" title="Rehacer (Ctrl+Y o Ctrl+Mayús+Z)" aria-label="Rehacer"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button><button class="quietBtn desktopOnly" id="saveBtn">↧ Guardar proyecto</button><label class="quietBtn desktopOnly fileLabel" title="Abrir proyecto">↥ Abrir<input id="projectFile" type="file" accept=".json,application/json"></label><button class="primaryBtn" id="exportJump">Exportar <span>↗</span></button></div>
 </header>
@@ -284,7 +284,7 @@ setTimeout(function(){var x=document.getElementById('zovviSplashTxt');if(x&&el)x
 'use strict';
 // ZOVVI · Viral Video Editor · Make It Viral. · BY ANDRES Q.
 // Local-first editor. Media stays on the device and persists in IndexedDB when the browser permits it.
-const PRODUCT=Object.freeze({name:'ZOVVI',version:'1.19',slogan:'Make It Viral.',storage:'zovvi-last-project',db:'zovvi-persistent-v1'});
+const PRODUCT=Object.freeze({name:'ZOVVI',version:'1.20',slogan:'Make It Viral.',storage:'zovvi-last-project',db:'zovvi-persistent-v1'});
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const deep=o=>JSON.parse(JSON.stringify(o));
@@ -681,7 +681,7 @@ function renderVideo(ctx,w,h,t,preview=false){
   else if(c.effect==='panRight'){z*=1.15;px+=(-.1+progress*.2)*100}
   if(a.kind==='image'){const dur=clipDur(c),d=t-c.start,pi=ease(clamp(d/.4,0,1)),po=ease(clamp((dur-d)/.4,0,1)),ai=c.animIn||'none',ao=c.animOut||'none';alpha*=(ai==='fade'?pi:1)*(ao==='fade'?po:1);z*=(ai==='pop'?.7+.3*pi:1)*(ao==='pop'?.7+.3*po:1);py+=((ai==='slideUp'?(1-pi):ai==='slideDown'?-(1-pi):0)+(ao==='slideUp'?-(1-po):ao==='slideDown'?(1-po):0))*25}
   ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.globalAlpha*=alpha;
-  try{cover(ctx,src,0,0,w,h,z,px,py)}catch(e){}
+  {const zf=window.zovviClipFilter?zovviClipFilter(c):'';if(zf)ctx.filter=zf}try{cover(ctx,src,0,0,w,h,z,px,py)}catch(e){}
   ctx.restore();
  };
  for(const track of ['V1','V2'])for(const c of state.clips){
@@ -5239,5 +5239,277 @@ if(IS_PWA&&'serviceWorker' in navigator&&(location.protocol==='https:'||/^(local
 refresh();window.__zovviOffline={refresh,cachedIds};
 })();
 
+</script>
+<style id="zovvi-v120-style">
+/* ZOVVI v1.20 · layout flexible, ajustes de color, ventana de confirmación */
+.railNav{min-height:0;overflow-y:auto;scrollbar-width:none}
+.railNav::-webkit-scrollbar{display:none}
+.navItem{flex:none}
+@media(min-width:761px) and (max-height:900px){.railNav{padding:8px 5px;gap:2px}.navItem{padding:7px 2px;gap:3px}.navIcon{font-size:19px;line-height:19px}}
+@media(min-width:761px) and (max-height:700px){.navItem{padding:5px 2px;gap:1px;font-size:9.5px}.navIcon{font-size:17px;line-height:17px}}
+
+/* Botones largos (descarga de modelos, etc.): el texto salta de línea dentro del botón */
+#offBox .quietBtn,.featureBox .quietBtn.fill{white-space:normal;text-align:center;line-height:1.3;height:auto;min-height:36px;padding:9px 12px;word-break:break-word;overflow-wrap:anywhere}
+#offBox .quietBtn{margin-top:6px}
+#offBox{overflow:hidden}
+
+/* Ancho de paneles y monitor a la derecha (solo escritorio) */
+.zSplit{display:none}
+@media(min-width:1091px){
+ .editorShell{grid-template-columns:var(--nav-w,76px) var(--tools-w,296px) minmax(300px,1fr) var(--insp-w,304px)}
+ .toolPanel,.inspector,.viewerArea{position:relative}
+ .zSplit{display:block;position:absolute;top:0;bottom:0;width:7px;z-index:30;cursor:col-resize;touch-action:none;background:transparent;transition:background .12s}
+ .zSplit:hover,.zSplit.on{background:#65e3cd66}
+ .zSplit.zTools{right:0}.zSplit.zInsp{left:0}.zSplit.zView{left:0}
+ .editorShell:not(.dockRight) .zSplit.zView{display:none}
+ .editorShell.dockRight .zSplit.zInsp{display:none}
+ .editorShell.dockRight{grid-template-columns:var(--nav-w,76px) var(--tools-w,280px) minmax(240px,1fr) var(--view-w,42vw);grid-template-areas:'nav tools inspector viewer' 'timeline timeline timeline viewer'}
+ .editorShell.dockRight .viewerArea{border-left:1px solid #2b3442}
+ .editorShell.dockRight .inspectorBody>*{max-width:680px}
+}
+@media(min-width:1091px) and (max-width:1320px){.editorShell{--nav-w:68px;--tools-w:268px;--insp-w:270px}.editorShell.dockRight{--tools-w:250px;--view-w:44vw}}
+body.zResizing{cursor:col-resize!important;user-select:none!important}
+.zGrip{cursor:grab;user-select:none;touch-action:none}
+.zGrip:before{content:'⠿ ';opacity:.7}
+.viewerSizeTools #dockBtn{white-space:nowrap}
+.zDockHint{position:fixed;left:0;right:0;top:68px;bottom:0;z-index:3000;display:none;pointer-events:none;padding:8px;gap:8px}
+.zDockHint.on{display:flex}
+.zDockHint div{flex:1;display:grid;place-items:center;text-align:center;padding:14px;font-weight:800;font-size:15px;color:#9af5df;background:#65e3cd12;border:2px dashed #65e3cd55;border-radius:14px}
+.zDockHint div.sel{background:#65e3cd30;border-color:#65e3cd}
+
+/* Ajustes de color por clip */
+.adjRow{display:grid;grid-template-columns:82px 1fr 40px;gap:8px;align-items:center;margin:9px 0;font-size:11px;color:#c2cbd6}
+.adjRow output{text-align:right;font-variant-numeric:tabular-nums;color:#9af5df;font-weight:700}
+#adjBox .twoButtons button{white-space:normal;line-height:1.25}
+
+/* Ventana de confirmación */
+#zDone .modalCard{width:min(520px,100%)}
+#zDone h2{margin:5px 0 0;font-size:20px}
+#zDone .zSum{margin:2px 0 4px;line-height:1.55;color:#d3dde7}
+#zDone .zWarn{margin:8px 0 0;padding:9px 11px;border:1px solid #8a6d2e;background:#2c2615;color:#f3dca0;border-radius:9px;font-size:11.5px;line-height:1.5}
+#zDone .zNext{display:grid;gap:7px;margin:8px 0 6px}
+#zDone .zNext button{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 13px;background:#202a36;border:1px solid #3d4d60;border-radius:10px;font-weight:700;font-size:12.5px}
+#zDone .zNext button:hover,#zDone .zNext button:focus-visible{border-color:var(--mint);outline:none}
+#zDone .zNext button.main{background:var(--mint);border-color:var(--mint);color:#0b2825}
+#zDone .zNext small{display:block;font-weight:500;font-size:10.5px;opacity:.8;margin-top:2px}
+</style>
+<script id="zovvi-v120">
+/* ZOVVI v1.20 */
+(function(){
+const $=id=>document.getElementById(id);
+const shell=document.querySelector('.editorShell');
+const LS='zovvi.layout.v120',LSD='zovvi.doneDialog';
+const wide=()=>matchMedia('(min-width:1091px)').matches;
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
+let L={dock:'center'};
+try{L=Object.assign(L,JSON.parse(localStorage.getItem(LS)||'{}'))}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(L))}catch(e){}}
+function stage(){requestAnimationFrame(()=>{try{resizeStage()}catch(e){}})}
+
+/* ---------- 1) Diseño: monitor a la derecha y paneles redimensionables ---------- */
+function applyLayout(){
+ shell.classList.toggle('dockRight',L.dock==='right');
+ for(const [k,v] of [['tools','--tools-w'],['insp','--insp-w'],['view','--view-w']]){
+  if(L[k])shell.style.setProperty(v,L[k]+'px');else shell.style.removeProperty(v);
+ }
+ const b=$('dockBtn');if(b)b.textContent=L.dock==='right'?'⇄ Monitor al centro':'⇄ Monitor a la derecha';
+ stage();
+}
+function makeSplit(cls,parent,onMove,onReset){
+ const d=document.createElement('div');d.className='zSplit '+cls;d.setAttribute('role','separator');d.setAttribute('aria-orientation','vertical');
+ d.title='Arrastrá para cambiar el ancho · doble clic para restablecer';parent.appendChild(d);
+ d.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;e.preventDefault();d.setPointerCapture(e.pointerId);d.classList.add('on');document.body.classList.add('zResizing');
+  const mv=ev=>{onMove(ev,shell.getBoundingClientRect())};
+  const up=()=>{d.removeEventListener('pointermove',mv);d.removeEventListener('pointerup',up);d.removeEventListener('pointercancel',up);try{d.releasePointerCapture(e.pointerId)}catch(x){}d.classList.remove('on');document.body.classList.remove('zResizing');save();stage()};
+  d.addEventListener('pointermove',mv);d.addEventListener('pointerup',up);d.addEventListener('pointercancel',up);
+ });
+ d.addEventListener('dblclick',()=>{onReset();save();applyLayout()});
+ return d;
+}
+function setVar(key,cssVar,px){L[key]=Math.round(px);shell.style.setProperty(cssVar,L[key]+'px')}
+function navW(){return $('railNav').getBoundingClientRect().width}
+makeSplit('zTools',$('toolPanel'),(ev,r)=>{
+ const insp=L.dock==='right'?240:(parseFloat(getComputedStyle(shell).getPropertyValue('--insp-w'))||304);
+ const max=Math.max(240,r.width-navW()-(L.dock==='right'?(L.view||r.width*.42)+240:insp+330));
+ setVar('tools','--tools-w',clampN(ev.clientX-r.left-navW(),220,Math.min(560,max)));
+},()=>{delete L.tools});
+makeSplit('zInsp',$('inspector'),(ev,r)=>{
+ const tools=parseFloat(getComputedStyle(shell).getPropertyValue('--tools-w'))||296;
+ const max=Math.max(240,r.width-navW()-tools-330);
+ setVar('insp','--insp-w',clampN(r.right-ev.clientX,240,Math.min(560,max)));
+},()=>{delete L.insp});
+makeSplit('zView',$('viewerArea'),(ev,r)=>{
+ setVar('view','--view-w',clampN(r.right-ev.clientX,320,r.width*.72));
+},()=>{delete L.view});
+
+const sizeTools=document.querySelector('.viewerSizeTools');
+if(sizeTools){
+ const b=document.createElement('button');b.id='dockBtn';b.type='button';b.title='Mover la previsualización a la derecha, a pantalla completa en alto, o volver al centro';
+ b.onclick=()=>{L.dock=L.dock==='right'?'center':'right';save();applyLayout()};
+ sizeTools.insertBefore(b,sizeTools.firstChild);
+}
+/* Arrastrar el título "PREVISUALIZACIÓN" para acoplar el monitor */
+let hint=null;
+function ensureHint(){if(hint)return hint;hint=document.createElement('div');hint.className='zDockHint';hint.innerHTML='<div>Centro<br><small>Diseño clásico</small></div><div>Derecha<br><small>Monitor grande, a todo el alto</small></div>';document.body.appendChild(hint);return hint}
+const eye=document.querySelector('.viewerTop .eyebrow');
+if(eye){
+ eye.classList.add('zGrip');eye.title='Arrastrá hacia la derecha para agrandar el monitor';
+ eye.addEventListener('pointerdown',e=>{
+  if(!wide()||e.button!==0)return;
+  const x0=e.clientX,h=ensureHint();let moved=false;eye.setPointerCapture(e.pointerId);
+  const side=x=>x>innerWidth*.55?'right':'center';
+  const mv=ev=>{if(!moved&&Math.abs(ev.clientX-x0)<12)return;moved=true;h.classList.add('on');const s=side(ev.clientX);h.children[0].classList.toggle('sel',s==='center');h.children[1].classList.toggle('sel',s==='right')};
+  const up=ev=>{eye.removeEventListener('pointermove',mv);eye.removeEventListener('pointerup',up);eye.removeEventListener('pointercancel',up);try{eye.releasePointerCapture(e.pointerId)}catch(x){}h.classList.remove('on');if(moved){L.dock=side(ev.clientX);save();applyLayout()}};
+  eye.addEventListener('pointermove',mv);eye.addEventListener('pointerup',up);eye.addEventListener('pointercancel',up);
+ });
+}
+applyLayout();
+
+/* Ajustes: restablecer diseño y mostrar/ocultar resumen */
+const snap=$('snapToggle')?.closest('label');
+if(snap){
+ const lab=document.createElement('label');lab.className='check';
+ lab.innerHTML='<input type="checkbox" id="zDoneToggle"> Mostrar resumen al terminar subtítulos y traducción';snap.after(lab);
+ const cb=lab.querySelector('input');let off='0';try{off=localStorage.getItem(LSD)||'1'}catch(e){}
+ cb.checked=off!=='0';cb.onchange=()=>{try{localStorage.setItem(LSD,cb.checked?'1':'0')}catch(e){}};
+ const rb=document.createElement('button');rb.type='button';rb.className='quietBtn fill';rb.textContent='↺ Restablecer diseño de ventanas';
+ rb.onclick=()=>{L={dock:'center'};save();shell.style.removeProperty('--timeline-height');applyLayout();toast('Diseño de ventanas restablecido.')};
+ lab.after(rb);
+}
+
+/* ---------- 2) Ajustes de color por clip ---------- */
+const FILTER_OK=typeof CanvasRenderingContext2D!=='undefined'&&'filter' in CanvasRenderingContext2D.prototype;
+window.zovviClipFilter=function(c){
+ if(!FILTER_OK||!c)return '';
+ const b=+c.bri||0,k=+c.con||0,s=+c.sat||0;if(!b&&!k&&!s)return '';
+ return 'brightness('+(1+b/100).toFixed(2)+') contrast('+(1+k/100).toFixed(2)+') saturate('+(1+s/100).toFixed(2)+')';
+};
+const ADJ=[['bri','Brillo'],['con','Contraste'],['sat','Saturación']];
+let adjClip=null;
+const adjTargets=()=>state.clips.filter(c=>(c.track==='V1'||c.track==='V2')&&assetOf(c)&&['video','image'].includes(assetOf(c).kind));
+function adjUi(){
+ const clip=selectedClip();if(!clip||String(clip.track).startsWith('A'))return;
+ const box=$('inspectorBody');if(box.querySelector('#adjBox'))return;
+ const anchor=[...box.querySelectorAll('.inspectorSectionTitle')].find(n=>/MOVIMIENTO DE VIDEO/.test(n.textContent));if(!anchor)return;
+ const w=document.createElement('div');w.id='adjBox';
+ w.innerHTML='<div class="inspectorSectionTitle">COLOR DE LA IMAGEN</div>'+
+  ADJ.map(([k,n])=>'<div class="adjRow"><label for="adj_'+k+'">'+n+'</label><input id="adj_'+k+'" type="range" min="-100" max="100" step="1" data-adj="'+k+'"><output data-out="'+k+'"></output></div>').join('')+
+  '<label class="check"><input type="checkbox" id="adjLock"> 🔒 Bloquear ajustes de este clip</label>'+
+  '<div class="twoButtons"><button class="quietBtn" id="adjReset" type="button">↺ Restablecer</button><button class="quietBtn" id="adjAll" type="button">Aplicar a todos</button></div>'+
+  '<div class="twoButtons"><button class="quietBtn" id="adjCopy" type="button">Copiar ajustes</button><button class="quietBtn" id="adjPaste" type="button">Pegar ajustes</button></div>'+
+  '<p class="controlHint">'+(FILTER_OK?'Cada clip tiene sus propios valores y se ven también en el MP4 exportado. “Aplicar a todos” copia estos valores a los demás clips de video e imagen, salvo los bloqueados. Doble clic en un control lo vuelve a 0.':'Tu navegador no admite ajustes de color en el lienzo: probá con Chrome o Edge.')+'</p>';
+ anchor.parentNode.insertBefore(w,anchor);
+ const out=k=>{const o=w.querySelector('[data-out="'+k+'"]'),v=Number(clip[k])||0;o.textContent=(v>0?'+':'')+v};
+ let gesture=false;
+ for(const r of w.querySelectorAll('[data-adj]')){
+  const k=r.dataset.adj;r.value=clip[k]||0;out(k);
+  r.addEventListener('input',()=>{if(!gesture){snapshot('ajuste de color');gesture=true}clip[k]=Number(r.value);out(k);draw();scheduleAutoSave()});
+  r.addEventListener('change',()=>{gesture=false});
+  r.addEventListener('dblclick',()=>{if(!(clip[k]||0))return;snapshot('ajuste de color');clip[k]=0;r.value=0;out(k);draw();scheduleAutoSave()});
+ }
+ const lock=w.querySelector('#adjLock');lock.checked=!!clip.adjLock;
+ lock.onchange=()=>{snapshot('bloqueo de ajustes de color');clip.adjLock=lock.checked;scheduleAutoSave();toast(lock.checked?'Ajustes bloqueados: “Aplicar a todos” no cambiará este clip.':'Ajustes desbloqueados.')};
+ w.querySelector('#adjReset').onclick=()=>{if(!(clip.bri||clip.con||clip.sat))return toast('Este clip ya está en valores neutros.');snapshot('restablecer color');clip.bri=clip.con=clip.sat=0;draw();scheduleAutoSave();renderInspector()};
+ w.querySelector('#adjAll').onclick=()=>{
+  const t=adjTargets().filter(c=>c!==clip),skip=t.filter(c=>c.adjLock),go=t.filter(c=>!c.adjLock);
+  if(!go.length)return toast(skip.length?'Los demás clips están bloqueados.':'No hay otros clips de video o imagen.',true);
+  snapshot('ajuste de color para todos los clips');
+  for(const c of go){c.bri=clip.bri||0;c.con=clip.con||0;c.sat=clip.sat||0}
+  draw();scheduleAutoSave();
+  toast('Color aplicado a '+go.length+' clip'+(go.length>1?'s':'')+(skip.length?' · '+skip.length+' bloqueado'+(skip.length>1?'s':'')+' sin cambios':'')+'. Ctrl+Z deshace.');
+ };
+ w.querySelector('#adjCopy').onclick=()=>{window.__zovviAdjClip={bri:clip.bri||0,con:clip.con||0,sat:clip.sat||0};toast('Ajustes de color copiados.')};
+ w.querySelector('#adjPaste').onclick=()=>{const a=window.__zovviAdjClip;if(!a)return toast('Primero copiá los ajustes de otro clip.',true);snapshot('pegar ajustes de color');clip.bri=a.bri;clip.con=a.con;clip.sat=a.sat;draw();scheduleAutoSave();renderInspector()};
+}
+const _ri=renderInspector;
+renderInspector=function(){const r=_ri.apply(this,arguments);try{adjUi()}catch(e){console.warn('[ZOVVI v1.20] color',e)}return r};
+
+/* ---------- 3) Ventana de confirmación ---------- */
+function enabled(){try{return localStorage.getItem(LSD)!=='0'}catch(e){return true}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function closeDone(){const m=$('zDone');if(m)m.hidden=true}
+function showDone(o){
+ let m=$('zDone');
+ if(!m){
+  m=document.createElement('div');m.id='zDone';m.className='modalBackdrop';m.hidden=true;
+  m.innerHTML='<div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="zDoneT"><div class="modalHeader"><div><span class="eyebrow" id="zDoneE"></span><h2 id="zDoneT"></h2></div><button class="ghostBtn" id="zDoneX" type="button" aria-label="Cerrar">✕</button></div><div id="zDoneBody"></div><div class="inspectorSectionTitle" id="zDoneNextT">¿QUÉ SIGUE?</div><div class="zNext" id="zDoneSteps"></div><p class="controlHint" id="zDoneTip"></p><div class="modalButtons"><button class="quietBtn" id="zDoneClose" type="button">Cerrar</button></div></div>';
+  document.body.appendChild(m);
+  m.addEventListener('pointerdown',e=>{if(e.target===m)closeDone()});
+  $('zDoneX').onclick=$('zDoneClose').onclick=closeDone;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)closeDone()});
+ }
+ $('zDoneE').textContent=o.eyebrow||'LISTO';$('zDoneT').textContent=o.title;
+ $('zDoneBody').innerHTML='<div class="zSum">'+o.summary+'</div>'+(o.warn?'<div class="zWarn">'+o.warn+'</div>':'');
+ $('zDoneNextT').textContent=o.nextTitle||'¿QUÉ SIGUE?';
+ const box=$('zDoneSteps');box.replaceChildren();
+ o.steps.forEach((s,i)=>{const b=document.createElement('button');b.type='button';if(i===0)b.className='main';b.innerHTML='<span>'+esc(s.label)+(s.hint?'<small>'+esc(s.hint)+'</small>':'')+'</span>';b.onclick=()=>{closeDone();try{s.run()}catch(e){console.warn(e)}};box.appendChild(b)});
+ $('zDoneTip').textContent=o.tip||'';
+ m.hidden=false;setTimeout(()=>box.querySelector('button')?.focus(),30);
+}
+const capView=name=>{openTool('captions');setTimeout(()=>document.querySelector('[data-capsect="'+name+'"]')?.click(),0)};
+function nextSteps(kind){
+ const s=[{label:'✎ Revisar y corregir el texto',hint:'Abre la pestaña Editar con el primer subtítulo seleccionado.',run:()=>capView('edit')},
+  {label:'✦ Elegir un estilo',hint:'Presets, tipografías y animaciones.',run:()=>openTool('styles')}];
+ if(kind==='asr')s.push({label:'🌐 Traducir a otro idioma',hint:'Español, inglés, portugués o francés.',run:()=>capView('translate')});
+ s.push({label:'⬆ Exportar el video',hint:'Cuando todo esté revisado.',run:()=>openTool('export')});
+ return s;
+}
+function asrDone(prev){
+ const n=state.cues.length,st=$('asrStatus').textContent||'';
+ const lang=$('asrLang').selectedOptions[0]?.text||'',model=$('asrModel').selectedOptions[0]?.text||'';
+ const last=state.cues.reduce((m,c)=>Math.max(m,c.end||0),0),mm=Math.floor(last/60),ss=String(Math.round(last%60)).padStart(2,'0');
+ showDone({title:'Subtítulos listos',
+  summary:'Se generaron <b>'+n+' subtítulo'+(n===1?'':'s')+'</b> que cubren hasta <b>'+mm+':'+ss+'</b>.<br><span class="muted tiny">Idioma: '+esc(lang)+' · Modelo: '+esc(model)+'</span>',
+  warn:/ATENCI/.test(st)?'Los tiempos de algunas palabras son estimados: revisá que cada subtítulo aparezca en el momento justo.':'',
+  steps:nextSteps('asr'),
+  tip:'Antes de exportar, revisá nombres propios, marcas y siglas técnicas: es donde más se equivoca la transcripción.'});
+}
+function asrFail(msg){
+ const m=String(msg||'').toLowerCase();let title,body,steps=[];
+ const retry={label:'↻ Reintentar',run:()=>$('transcribeBtn').click()};
+ if(/cancel/.test(m))return;
+ if(/failed to fetch|networkerror|load failed|network|fetch|timeout|tiempo/.test(m)){
+  title='No se pudo descargar el modelo de voz';
+  body='La primera vez, ZOVVI descarga el modelo desde internet. Revisá tu conexión y que ningún antivirus, VPN o red de empresa bloquee <b>huggingface.co</b>. Después de descargarlo una vez, funciona sin conexión.';
+  steps=[retry];
+ }else if(/no se reconocieron|sin voz|no speech|palabras/.test(m)){
+  title='No se detectó voz en el video';
+  body='Revisá que el video tenga audio y no esté silenciado. Probá elegir el idioma en lugar de “Detección automática”, o un modelo más grande (Base o Small).';
+  steps=[retry];
+ }else{
+  title='No se pudo generar los subtítulos';
+  body='Detalle técnico: <i>'+esc(msg)+'</i><br>En el celular probá con Whisper Tiny y un video corto guardado en el dispositivo.';
+  steps=[{label:'⚡ Probar con Whisper Tiny',hint:'Modelo más liviano y rápido.',run:()=>{$('asrModel').value='Xenova/whisper-tiny';$('transcribeBtn').click()}},retry];
+ }
+ showDone({eyebrow:'ATENCIÓN',title,summary:body,steps,nextTitle:'¿QUÉ PODÉS HACER?',tip:'Si el problema sigue, anotá el mensaje y avisanos junto con el modelo de tu equipo.'});
+}
+const _asr=transcribe;
+async function asrWrapped(){
+ const s0=$('asrStatus').textContent,prev=state.cues;
+ const r=await _asr.apply(this,arguments);
+ try{
+  const st=$('asrStatus').textContent||'';
+  if(st!==s0&&st.startsWith('No se pudo transcribir')){asrFail(st.replace(/^No se pudo transcribir:\s*/,''));return r}
+  if(enabled()&&state.cues!==prev&&state.cues.length)asrDone(prev);
+ }catch(e){console.warn('[ZOVVI v1.20] resumen',e)}
+ return r;
+}
+transcribe=asrWrapped;$('transcribeBtn').onclick=asrWrapped;
+
+/* Traducción aplicada (modo "Reemplazar") */
+document.addEventListener('click',e=>{
+ if(!e.target.closest?.('#trYes'))return;
+ const from=$('trFrom').value,to=$('trTo').value,apply=$('trApply').value,before=state.cues;
+ setTimeout(()=>{
+  if(!enabled()||apply!=='replace'||document.getElementById('trReview')||state.cues===before)return;
+  const L2={es:'Español',en:'English',pt:'Português',fr:'Français'};
+  showDone({title:'Traducción aplicada',summary:'Se tradujeron <b>'+state.cues.length+' subtítulos</b> de '+(L2[from]||from)+' a '+(L2[to]||to)+'.',
+   warn:'Los tiempos por palabra son estimados. Si no te gusta el resultado, Ctrl+Z vuelve atrás de una sola vez.',steps:nextSteps('tr'),tip:'Revisá la terminología técnica antes de exportar.'});
+ },80);
+},true);
+
+window.__zovviV120={applyLayout,showDone,get layout(){return L}};
+})();
 </script>
 </body></html>
