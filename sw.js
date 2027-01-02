@@ -1,4 +1,4 @@
-/* ZOVVI v1.24 — Service Worker (guardado rápido, zonas por red, control antes de publicar; el nombre de la caché NO cambia, para conservar los modelos ya descargados)
+/* ZOVVI v1.27 — Service Worker (guardado rápido, zonas por red, control antes de publicar; el nombre de la caché NO cambia, para conservar los modelos ya descargados)
    Cachea la app y los recursos de Transformers/Hugging Face que se descarguen
    mientras hay conexión. Los modelos grandes siguen sujetos al espacio disponible.
 */
